@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import SparepartMarquee from '../components/SparepartMarquee.astro';
 import BedahPerangkat from '../components/BedahPerangkat.astro';
+import WhyUsSection from '../components/WhyUsSection.astro';
 import ServicesAndEstimator from '../components/ServicesAndEstimator.astro';
 import QcSopSection from '../components/QcSopSection.astro';
 import AboutQuantum from '../components/AboutQuantum.astro';
@@ -46,6 +47,7 @@ import MusicPlayer from '../components/MusicPlayer.astro';
       <Hero />
       <SparepartMarquee />
       <BedahPerangkat />
+      <WhyUsSection />
       <ServicesAndEstimator />
       <QcSopSection />
       <AboutQuantum />
@@ -193,6 +195,47 @@ import MusicPlayer from '../components/MusicPlayer.astro';
           if (isDesktop) {
             teardown.to({}, { duration: 0.5 });
           }
+        }
+
+        // 4b. Why Us section: flagship warranty card + ledger rows reveal cleanly
+        const whyFlagship = document.querySelector<HTMLElement>('.why-us-flagship');
+        const whyRows = gsap.utils.toArray<HTMLElement>('.why-us-row');
+        if (whyFlagship || whyRows.length > 0) {
+          const whyTl = gsap.timeline({ paused: true });
+          if (whyFlagship) {
+            whyTl.from(whyFlagship, {
+              y: 22,
+              opacity: 0,
+              duration: 0.5,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            });
+          }
+          if (whyRows.length > 0) {
+            whyTl.from(
+              whyRows,
+              {
+                y: 18,
+                opacity: 0,
+                duration: 0.45,
+                stagger: 0.08,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+              },
+              '-=0.25'
+            );
+          }
+          ScrollTrigger.create({
+            trigger: '#keunggulan',
+            start: 'top 82%',
+            once: true,
+            onEnter: () => whyTl.play(),
+          });
+          ScrollTrigger.create({
+            trigger: '#keunggulan',
+            start: 'bottom top',
+            onEnter: () => whyTl.progress(1),
+          });
         }
 
         // 5. Services section: subtle list reveal & estimator card lift

@@ -364,3 +364,49 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     statusTag: 'Slot Foto Asli',
   },
 ];
+
+export interface WhyUsItem {
+  id: 'wait' | 'price' | 'academy' | 'parts';
+  title: string;
+  detail: string;
+  tag: string;
+}
+
+export const WHY_US_FLAGSHIP = {
+  eyebrow: 'Jaminan Pengerjaan',
+  title: 'Bergaransi Servis Tertulis',
+  detail:
+    'Setiap perangkat yang selesai diperbaiki diserahkan bersama nota garansi servis. Jika keluhan yang sama muncul kembali dalam masa garansi, unit kami cek ulang tanpa biaya jasa tambahan.',
+  note: 'Berlaku sesuai nota pengerjaan dan ketentuan segel.',
+};
+
+export const WHY_US_ITEMS: WhyUsItem[] = [
+  {
+    id: 'wait',
+    title: 'Bisa Ditunggu di Tempat',
+    detail:
+      'Kerusakan umum seperti ganti layar LCD, baterai, lubang cas, atau perawatan ringan bisa langsung ditunggu sambil melihat proses pengecekan.',
+    tag: 'Pengerjaan Cepat',
+  },
+  {
+    id: 'price',
+    title: 'Biaya Jelas Sebelum Bongkar',
+    detail:
+      'Unit diukur terlebih dahulu, lalu kami sampaikan rincian biaya serta pilihan sparepart. Pengerjaan baru jalan setelah Anda setuju.',
+    tag: 'Tanpa Tebak Harga',
+  },
+  {
+    id: 'academy',
+    title: 'Teknisi Lulusan LPK Quantum Telecommunication',
+    detail:
+      'Bukan teknisi coba-coba. Perangkat ditangani tim terlatih dari lembaga pelatihan kerja teknisi handphone di Semarang dengan SOP ukur yang rapi.',
+    tag: 'Standar Pelatihan',
+  },
+  {
+    id: 'parts',
+    title: 'Pilihan Grade Sparepart Transparan',
+    detail:
+      'Kami jelaskan perbedaan kualitas komponen dari brand seperti BT-ACC, Braderparts, Meeto, OG, Pozi, hingga Shinestar agar pas dengan kebutuhan Anda.',
+    tag: 'Part Terbuka',
+  },
+];
