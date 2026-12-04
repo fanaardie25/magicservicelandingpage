@@ -3,20 +3,6 @@ import { SPARE_PART_BRANDS } from '../data/magicService';
 ---
 
 <section aria-label="Brand sparepart dan alat servis" class="dark-surface border-y border-obsidian/15 bg-obsidian py-5 text-alabaster">
-  <div class="mx-auto mb-3 flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-    <p class="text-xs font-medium text-stone-light">
-      Brand sparepart &amp; alat servis yang kami gunakan
-    </p>
-    <button
-      id="marquee-pause-btn"
-      type="button"
-      aria-pressed="false"
-      class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold text-alabaster transition-colors hover:border-signal-yellow hover:text-signal-yellow"
-    >
-      <span id="marquee-pause-icon" aria-hidden="true">||</span>
-      <span id="marquee-pause-label">Jeda Daftar Merek</span>
-    </button>
-  </div>
 
   <div class="marquee-wrapper relative overflow-hidden py-1.5">
     <div id="brand-marquee-track" class="marquee-track-right items-center">
@@ -48,19 +34,3 @@ import { SPARE_PART_BRANDS } from '../data/magicService';
     </div>
   </div>
 </section>
-
-<script>
-  const pauseBtn = document.getElementById('marquee-pause-btn');
-  const pauseLabel = document.getElementById('marquee-pause-label');
-  const pauseIcon = document.getElementById('marquee-pause-icon');
-  const track = document.getElementById('brand-marquee-track');
-
-  if (pauseBtn && pauseLabel && pauseIcon && track) {
-    pauseBtn.addEventListener('click', () => {
-      const isPaused = track.classList.toggle('is-paused');
-      pauseBtn.setAttribute('aria-pressed', String(isPaused));
-      pauseLabel.textContent = isPaused ? 'Putar Daftar Merek' : 'Jeda Daftar Merek';
-      pauseIcon.textContent = isPaused ? '>' : '||';
-    });
-  }
-</script>
