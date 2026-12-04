@@ -2,8 +2,10 @@
 
 @theme {
   --font-display: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-serif-accent: "Instrument Serif", Georgia, serif;
+  --font-hero: "Sora", system-ui, -apple-system, sans-serif;
+  --font-accent: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-alabaster: #FAF9F6;
   --color-alabaster-card: #F2EFE6;
