@@ -59,7 +59,7 @@ export const SITE_CONFIG = {
   parentTagline: 'LPK Teknisi Handphone Semarang',
   // TODO: Ganti nomor WhatsApp placeholder dengan nomor resmi Magic Service (format 628...)
   whatsappNumber: '628989778899',
-  whatsappDisplay: '+62 812-0000-0000 (Placeholder)',
+  whatsappDisplay: '+62 898-977-8899',
   addressDisplay: 'Jl. Bina Remaja No.4, Srondol Wetan, Kec. Banyumanik, Kota Semarang, Jawa Tengah 50263',
   hoursDisplay: 'Senin - MInggu 09.00 - 20.00 WIB',
   googleMapsUrl:
