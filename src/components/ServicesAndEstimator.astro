@@ -1,0 +1,446 @@
+---
+import {
+  SMARTPHONE_SERVICES,
+  LAPTOP_SERVICES,
+  SITE_CONFIG,
+} from '../data/magicService';
+---
+
+<section id="layanan" class="bg-alabaster py-16 sm:py-24">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+    {/* Left column: Clean hairline-divided service menu */}
+    <div class="min-w-0 lg:col-span-7">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="font-display text-2xl font-extrabold tracking-tight text-obsidian sm:text-3xl lg:text-4xl">
+            Rusaknya di bagian mana?
+          </h2>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            Pilih jenis perangkat, temukan keluhan yang mirip, lalu kirim ke teknisi untuk dapat estimasi biaya.
+          </p>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Pilih kategori perangkat"
+          class="inline-flex shrink-0 rounded-full border border-obsidian/15 bg-alabaster-card p-1"
+        >
+          <button
+            id="tab-hp"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-hp"
+            class="service-tab min-h-11 rounded-full bg-signal-yellow px-4 py-2 text-sm font-bold text-obsidian transition-colors"
+          >
+            Smartphone
+          </button>
+          <button
+            id="tab-laptop"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-laptop"
+            class="service-tab min-h-11 rounded-full px-4 py-2 text-sm font-semibold text-ink-muted transition-colors hover:text-obsidian"
+          >
+            Laptop &amp; MacBook
+          </button>
+        </div>
+      </div>
+
+      {/* Smartphone Panel */}
+      <div id="panel-hp" role="tabpanel" aria-labelledby="tab-hp" class="mt-7">
+        <div class="overflow-hidden rounded-2xl bg-obsidian text-alabaster">
+          <div class="grid items-center sm:grid-cols-12">
+            <div class="sm:col-span-5">
+              <div class="aspect-[16/10] overflow-hidden sm:h-full">
+                <img
+                  src="/images/hero-workbench.jpg"
+                  alt="Perbaikan mesin dan komponen smartphone di atas alas servis Magic Service"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  class="h-full w-full scale-[1.8] origin-[30%_76%] object-cover"
+                />
+              </div>
+            </div>
+            <div class="p-5 sm:col-span-7 sm:p-6">
+              <p class="text-xs font-semibold text-signal-yellow">Divisi Smartphone (iPhone &amp; Android)</p>
+              <h3 class="mt-1 font-display text-lg font-extrabold text-alabaster sm:text-xl">
+                Ganti layar, baterai, hingga angkat IC di bawah mikroskop
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-stone-light">
+                Penanganan rapi dengan pilihan kualitas part yang dijelaskan jujur sejak awal.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="mt-4 divide-y divide-obsidian/10 border-y border-obsidian/10">
+          {SMARTPHONE_SERVICES.map((item) => (
+            <li class="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div class="space-y-1">
+                <h4 class="font-display text-base font-bold text-obsidian sm:text-lg">
+                  {item.name}
+                </h4>
+                <p class="text-sm leading-relaxed text-ink-muted">
+                  {item.scope}
+                </p>
+                <p class="text-xs font-semibold text-obsidian/75">
+                  {item.durationNote}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-prefill-device="Smartphone"
+                data-prefill-issue={item.name}
+                class="prefill-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-obsidian/20 bg-white px-4 py-2 text-xs font-bold text-obsidian transition-colors hover:border-obsidian hover:bg-signal-yellow active:translate-y-px"
+              >
+                Pilih Keluhan Ini
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Laptop Panel */}
+      <div id="panel-laptop" role="tabpanel" aria-labelledby="tab-laptop" hidden class="mt-7">
+        <div class="overflow-hidden rounded-2xl bg-obsidian text-alabaster">
+          <div class="grid items-center sm:grid-cols-12">
+            <div class="sm:col-span-5">
+              <div class="aspect-[16/10] overflow-hidden sm:h-full">
+                <img
+                  src="/images/hero-workbench.jpg"
+                  alt="Meja servis motherboard laptop dan multimeter digital di Magic Service"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  class="h-full w-full scale-[1.7] origin-[75%_72%] object-cover"
+                />
+              </div>
+            </div>
+            <div class="p-5 sm:col-span-7 sm:p-6">
+              <p class="text-xs font-semibold text-signal-yellow">Divisi Laptop &amp; MacBook</p>
+              <h3 class="mt-1 font-display text-lg font-extrabold text-alabaster sm:text-xl">
+                Servis motherboard, layar, engsel, hingga upgrade SSD &amp; RAM
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-stone-light">
+                Menangani laptop kerja, mahasiswa, laptop gaming, hingga lini MacBook.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="mt-4 divide-y divide-obsidian/10 border-y border-obsidian/10">
+          {LAPTOP_SERVICES.map((item) => (
+            <li class="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div class="space-y-1">
+                <h4 class="font-display text-base font-bold text-obsidian sm:text-lg">
+                  {item.name}
+                </h4>
+                <p class="text-sm leading-relaxed text-ink-muted">
+                  {item.scope}
+                </p>
+                <p class="text-xs font-semibold text-obsidian/75">
+                  {item.durationNote}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-prefill-device="Laptop / MacBook"
+                data-prefill-issue={item.name}
+                class="prefill-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-obsidian/20 bg-white px-4 py-2 text-xs font-bold text-obsidian transition-colors hover:border-obsidian hover:bg-signal-yellow active:translate-y-px"
+              >
+                Pilih Keluhan Ini
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    {/* Right column: Calm, high-converting WhatsApp Inquiry Card */}
+    <div id="estimasi" class="min-w-0 lg:col-span-5">
+      <div class="ticket rounded-2xl border border-obsidian/12 bg-white px-6 py-7 shadow-[0_14px_40px_-14px_rgba(20,20,19,0.12)] sm:px-8 sm:py-8" style="--notch-bg:#FAF9F6;">
+        <div>
+          <p class="text-xs font-semibold text-ink-muted">Tiket konsultasi · gratis</p>
+          <h2 class="mt-1 font-display text-2xl font-extrabold text-obsidian">
+            Kirim keluhan, dapat estimasi.
+          </h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+            Tulis tipe HP atau laptop dan keluhannya. Teknisi kami membalas lewat WhatsApp dengan perkiraan biaya dan stok sparepart.
+          </p>
+        </div>
+
+        <div class="ticket-tear -mx-6 mt-6 sm:-mx-8" aria-hidden="true"></div>
+
+        <form
+          id="wa-estimator-form"
+          class="mt-6 space-y-4"
+          data-wa-number={SITE_CONFIG.whatsappNumber}
+          novalidate
+        >
+          <div>
+            <label for="device-type" class="block text-sm font-semibold text-obsidian">
+              Jenis Perangkat <span class="text-red-700" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="device-type"
+              name="deviceType"
+              required
+              class="mt-1.5 block min-h-11 w-full rounded-xl border border-obsidian/20 bg-alabaster px-3.5 py-2.5 text-sm font-medium text-obsidian transition-colors focus:border-obsidian focus:bg-white"
+            >
+              <option value="Smartphone">Smartphone (Android / iPhone)</option>
+              <option value="Laptop / MacBook">Laptop / MacBook</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="device-model" class="block text-sm font-semibold text-obsidian">
+              Merek &amp; Tipe HP / Laptop <span class="text-red-700" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="device-model"
+              name="deviceModel"
+              type="text"
+              required
+              placeholder="Contoh: iPhone 13 atau Asus VivoBook A416"
+              class="mt-1.5 block min-h-11 w-full rounded-xl border border-obsidian/20 bg-alabaster px-3.5 py-2.5 text-sm text-obsidian placeholder:text-ink-muted/65 transition-colors focus:border-obsidian focus:bg-white"
+            />
+          </div>
+
+          <div>
+            <label for="issue-category" class="block text-sm font-semibold text-obsidian">
+              Keluhan yang Dialami <span class="text-red-700" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="issue-category"
+              name="issueCategory"
+              required
+              class="mt-1.5 block min-h-11 w-full rounded-xl border border-obsidian/20 bg-alabaster px-3.5 py-2.5 text-sm font-medium text-obsidian transition-colors focus:border-obsidian focus:bg-white"
+            >
+              <option value="">-- Pilih keluhan utama --</option>
+              <option value="Layar Pecah, Bergaris, atau Touch Ngaco">Layar pecah atau touch error</option>
+              <option value="HP Mati Total, Kena Air, atau Gagal Cas">HP mati total atau kena air</option>
+              <option value="Baterai Kembung, Drop Cepat, & Port Longgar">Baterai atau lubang cas rusak</option>
+              <option value="Stuck Logo, Bootloop, & Selamatkan Data">Stuck logo atau selamatkan data</option>
+              <option value="Laptop Mati Total atau Tidak Ngisi Daya">Laptop mati atau tidak ngecas</option>
+              <option value="Layar Laptop Pecah, Keyboard Error, & Engsel Patah">Keyboard, layar, engsel rusak</option>
+              <option value="Laptop Cepat Panas, Kipas Berisik, & Mati Sendiri">Laptop panas atau mati sendiri</option>
+              <option value="Upgrade SSD NVMe, Tambah RAM, & Install Ulang">Upgrade SSD/RAM atau install OS</option>
+              <option value="Keluhan Lainnya">Keluhan lain (tulis di catatan)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="issue-notes" class="block text-sm font-semibold text-obsidian">
+              Cerita Singkat (Opsional)
+            </label>
+            <textarea
+              id="issue-notes"
+              name="issueNotes"
+              rows="3"
+              placeholder="Misalnya: sempat jatuh, kena hujan, atau tiba-tiba layar gelap saat dipakai..."
+              class="mt-1.5 block w-full rounded-xl border border-obsidian/20 bg-alabaster px-3.5 py-2.5 text-sm text-obsidian placeholder:text-ink-muted/65 transition-colors focus:border-obsidian focus:bg-white"
+            ></textarea>
+          </div>
+
+          <div id="form-empty-hint" class="rounded-xl bg-alabaster-card px-4 py-3 text-xs leading-relaxed text-ink-muted">
+            Pesan akan langsung disusun rapi dan siap Anda kirim ke WhatsApp resmi Magic Service.
+          </div>
+
+          <div
+            id="form-error-box"
+            role="alert"
+            hidden
+            class="flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
+          >
+            <svg viewBox="0 0 20 20" class="mt-0.5 h-5 w-5 shrink-0" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            </svg>
+            <span id="form-error-text">Mohon isi merek perangkat dan keluhan utama terlebih dahulu.</span>
+          </div>
+
+          <div
+            id="form-loading-box"
+            hidden
+            aria-live="polite"
+            class="flex items-center gap-2.5 rounded-xl bg-alabaster-card px-4 py-3 text-sm font-medium text-obsidian"
+          >
+            <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-obsidian border-t-transparent" aria-hidden="true"></span>
+            <span>Menyiapkan pesan WhatsApp...</span>
+          </div>
+
+          <div
+            id="form-success-box"
+            hidden
+            aria-live="polite"
+            class="space-y-3 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-950"
+          >
+            <div class="flex items-start gap-2 font-semibold">
+              <svg viewBox="0 0 20 20" class="mt-0.5 h-5 w-5 shrink-0 text-emerald-800" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+              </svg>
+              <span>Pesan konsultasi siap dikirim ke WhatsApp Magic Service.</span>
+            </div>
+            <p class="text-xs leading-relaxed text-emerald-900">
+              Jika jendela WhatsApp tidak terbuka otomatis, klik tombol di bawah:
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                id="form-direct-wa-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center rounded-full bg-signal-yellow px-5 py-2 text-xs font-bold text-obsidian hover:bg-signal-yellow-hover"
+              >
+                Buka Chat WhatsApp Sekarang
+              </a>
+              <button
+                id="form-reset-btn"
+                type="button"
+                class="inline-flex min-h-11 items-center rounded-full border border-obsidian/20 bg-white px-4 py-2 text-xs font-semibold text-obsidian hover:bg-alabaster-card"
+              >
+                Ubah Data
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="form-submit-btn"
+            type="submit"
+            class="flex min-h-12 w-full items-center justify-center rounded-full bg-signal-yellow px-6 py-3 text-base font-bold text-obsidian transition-colors hover:bg-signal-yellow-hover active:translate-y-px disabled:opacity-60"
+          >
+            <span>Kirim Keluhan ke WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabButtons = document.querySelectorAll<HTMLButtonElement>('.service-tab');
+  const panelHp = document.getElementById('panel-hp');
+  const panelLaptop = document.getElementById('panel-laptop');
+
+  function activateTab(selectedId: string) {
+    tabButtons.forEach((btn) => {
+      const isSelected = btn.id === selectedId;
+      btn.setAttribute('aria-selected', String(isSelected));
+      if (isSelected) {
+        btn.classList.add('bg-signal-yellow', 'text-obsidian', 'font-bold');
+        btn.classList.remove('text-ink-muted', 'hover:text-obsidian', 'font-semibold');
+      } else {
+        btn.classList.remove('bg-signal-yellow', 'text-obsidian', 'font-bold');
+        btn.classList.add('text-ink-muted', 'hover:text-obsidian', 'font-semibold');
+      }
+    });
+
+    if (panelHp && panelLaptop) {
+      if (selectedId === 'tab-hp') {
+        panelHp.removeAttribute('hidden');
+        panelLaptop.setAttribute('hidden', '');
+      } else {
+        panelLaptop.removeAttribute('hidden');
+        panelHp.setAttribute('hidden', '');
+      }
+    }
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => activateTab(btn.id));
+  });
+
+  const deviceTypeEl = document.getElementById('device-type') as HTMLSelectElement | null;
+  const deviceModelEl = document.getElementById('device-model') as HTMLInputElement | null;
+  const issueCategoryEl = document.getElementById('issue-category') as HTMLSelectElement | null;
+  const issueNotesEl = document.getElementById('issue-notes') as HTMLTextAreaElement | null;
+
+  document.querySelectorAll<HTMLButtonElement>('.prefill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const device = btn.dataset.prefillDevice || 'Smartphone';
+      const issue = btn.dataset.prefillIssue || '';
+      if (deviceTypeEl) deviceTypeEl.value = device;
+      if (issueCategoryEl) {
+        const match = Array.from(issueCategoryEl.options).find((opt) => opt.value === issue);
+        if (match) issueCategoryEl.value = issue;
+      }
+      if (deviceModelEl) {
+        deviceModelEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => deviceModelEl.focus(), 250);
+      }
+    });
+  });
+
+  const form = document.getElementById('wa-estimator-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
+  const emptyHint = document.getElementById('form-empty-hint');
+  const errorBox = document.getElementById('form-error-box');
+  const errorText = document.getElementById('form-error-text');
+  const loadingBox = document.getElementById('form-loading-box');
+  const successBox = document.getElementById('form-success-box');
+  const directWaLink = document.getElementById('form-direct-wa-link') as HTMLAnchorElement | null;
+  const resetBtn = document.getElementById('form-reset-btn');
+
+  if (form && submitBtn && errorBox && errorText && loadingBox && successBox && directWaLink) {
+    const showOnlyState = (state: 'empty' | 'error' | 'loading' | 'success') => {
+      if (emptyHint) emptyHint.hidden = state !== 'empty';
+      errorBox.hidden = state !== 'error';
+      loadingBox.hidden = state !== 'loading';
+      successBox.hidden = state !== 'success';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const modelVal = deviceModelEl?.value.trim() || '';
+      const issueVal = issueCategoryEl?.value.trim() || '';
+      const deviceVal = deviceTypeEl?.value || 'Smartphone';
+      const notesVal = issueNotesEl?.value.trim() || '-';
+
+      if (!modelVal) {
+        errorText.textContent = 'Mohon isi merek dan tipe HP/Laptop Anda (contoh: iPhone 13 atau Asus X441).';
+        showOnlyState('error');
+        deviceModelEl?.focus();
+        return;
+      }
+
+      if (!issueVal) {
+        errorText.textContent = 'Mohon pilih keluhan utama perangkat Anda dari daftar.';
+        showOnlyState('error');
+        issueCategoryEl?.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      showOnlyState('loading');
+
+      const waNumber = form.dataset.waNumber || '6281200000000';
+      const message = [
+        'Halo Magic Service (Quantum Telecommunication Semarang), saya mau tanya estimasi servis:',
+        `- Perangkat: ${deviceVal}`,
+        `- Merek & Tipe: ${modelVal}`,
+        `- Keluhan: ${issueVal}`,
+        `- Catatan: ${notesVal}`,
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      directWaLink.href = waUrl;
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        showOnlyState('success');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }, 320);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form.reset();
+      showOnlyState('empty');
+      deviceModelEl?.focus();
+    });
+  }
+</script>

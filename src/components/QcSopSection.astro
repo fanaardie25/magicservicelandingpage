@@ -1,0 +1,101 @@
+---
+import { QC_STAGES, buildWhatsAppUrl } from '../data/magicService';
+
+const waQcUrl = buildWhatsAppUrl(
+  'Halo Magic Service Semarang, saya mau bawa unit untuk dicek QC awal dulu.'
+);
+---
+
+<section id="qc" class="border-y border-obsidian/10 bg-alabaster-card py-16 text-obsidian sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl font-extrabold leading-tight tracking-tight text-obsidian sm:text-3xl lg:text-4xl">
+          Lembar QC yang kami isi{' '}
+          <span class="font-normal italic tracking-normal" style="font-family: var(--font-serif-accent);">
+            <span class="text-[1.15em] leading-none">dua kali.</span>
+          </span>
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Supaya tidak ada salah paham soal kondisi perangkat, semua fungsi HP dan laptop dicek dan dicatat saat unit diterima, lalu dites ulang sebelum Anda mengambilnya.
+        </p>
+      </div>
+
+      <a
+        href={waQcUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-signal-yellow px-6 py-3 text-sm font-bold text-obsidian transition-colors hover:bg-signal-yellow-hover active:translate-y-px"
+      >
+        Booking Cek QC via WhatsApp
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-2 lg:gap-10">
+      {QC_STAGES.map((stage, stageIndex) => (
+        <article
+          class:list={[
+            'ticket flex flex-col rounded-2xl border border-obsidian/12 bg-white px-6 py-7 sm:px-8',
+            stageIndex === 1 ? 'lg:mt-12' : '',
+          ]}
+          style="--notch-bg:#F2EFE6;"
+          data-qc-stage={stage.id}
+        >
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold text-ink-muted">
+                {stage.id === 'before' ? 'Lembar 1 dari 2 · Unit masuk' : 'Lembar 2 dari 2 · Unit keluar'}
+              </p>
+              <h3 class="mt-1 font-display text-xl font-extrabold text-obsidian sm:text-2xl">
+                {stage.title}
+              </h3>
+            </div>
+          </div>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+            {stage.subtitle}
+          </p>
+
+          <div class="ticket-tear -mx-6 my-6 sm:-mx-8" aria-hidden="true"></div>
+
+          <ol class="space-y-4">
+            {stage.items.map((point) => (
+              <li class="flex items-start gap-3.5">
+                <svg viewBox="0 0 24 24" class="mt-0.5 h-6 w-6 shrink-0" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+                  <path
+                    class="qc-check"
+                    d="M7 12.4l3.4 3.4 6.8-7.2"
+                    stroke="#141413"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    pathLength="1"
+                    stroke-dasharray="1"
+                  />
+                </svg>
+                <div>
+                  <p class="text-sm font-bold text-obsidian">{point.label}</p>
+                  <p class="mt-0.5 text-sm leading-relaxed text-ink-muted">{point.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-7 flex min-h-16 items-end justify-between gap-4 border-t border-dashed border-obsidian/25 pt-4">
+            <p class="max-w-[14rem] text-xs font-semibold text-ink-muted">
+              {stage.id === 'before'
+                ? 'Dicatat bersama pemilik unit sebelum dibongkar.'
+                : 'Diserahkan bersama nota rincian pengerjaan.'}
+            </p>
+            {stage.id === 'after' ? (
+              <span class="stamp qc-stamp" aria-label="Stempel QC lulus">QC Lulus</span>
+            ) : (
+              <span class="text-xs font-bold text-obsidian/70">Paraf teknisi</span>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,349 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import SparepartMarquee from '../components/SparepartMarquee.astro';
+import BedahPerangkat from '../components/BedahPerangkat.astro';
+import ServicesAndEstimator from '../components/ServicesAndEstimator.astro';
+import QcSopSection from '../components/QcSopSection.astro';
+import AboutQuantum from '../components/AboutQuantum.astro';
+import GalleryPreview from '../components/GalleryPreview.astro';
+import TechniciansSection from '../components/TechniciansSection.astro';
+import LocationContact from '../components/LocationContact.astro';
+import Footer from '../components/Footer.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Magic Service Semarang, servis HP dan laptop terpercaya diatasi teknisi bersertifikat dari LPK Quantum Telecommunication Semarang. SOP QC sebelum dan sesudah servis."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Magic Service Semarang | Servis HP &amp; Laptop (Quantum Telecommunication)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-alabaster text-obsidian antialiased selection:bg-signal-yellow selection:text-obsidian">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-signal-yellow focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-obsidian"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <Navbar activePage="home" />
+
+    <main id="main-content">
+      <Hero />
+      <SparepartMarquee />
+      <BedahPerangkat />
+      <ServicesAndEstimator />
+      <QcSopSection />
+      <AboutQuantum />
+      <GalleryPreview />
+      <TechniciansSection />
+      <LocationContact />
+    </main>
+
+    <Footer />
+    <MusicPlayer />
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // 1. Top reading progress bar
+        const progressBar = document.getElementById('scroll-progress-bar');
+        if (progressBar) {
+          gsap.to(progressBar, {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.2,
+            },
+          });
+        }
+
+        // 2. Hero subtle entrance (keeping opacity 1 for fast LCP)
+        gsap.from('.hero-reveal', {
+          y: 18,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform',
+        });
+
+        // 3. Hero stamp lands after the copy settles
+        gsap.from('.hero-stamp', {
+          scale: 2.6,
+          opacity: 0,
+          rotate: -30,
+          delay: 1.1,
+          duration: 0.35,
+          ease: 'back.out(2.4)',
+          clearProps: 'transform,opacity',
+        });
+
+        // 3b. Hero multi-layer parallax scrub
+        const heroImg = document.getElementById('hero-parallax-img');
+        if (heroImg) {
+          gsap.fromTo(
+            heroImg,
+            { yPercent: -6, scale: 1.06 },
+            {
+              yPercent: 6,
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          );
+        }
+
+        const heroInset = document.getElementById('hero-parallax-inset');
+        if (heroInset && window.matchMedia('(min-width: 640px)').matches) {
+          gsap.to(heroInset, {
+            y: -36,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+        }
+
+        const heroAccent = document.getElementById('hero-accent-shape');
+        if (heroAccent) {
+          gsap.to(heroAccent, {
+            y: 36,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+        }
+
+        // 4. Device teardown: layers pull apart on scroll. Pinned on desktop, scrubbed in place on phones.
+        const bedahLayers = gsap.utils.toArray<SVGGElement>('.bedah-layer');
+        if (bedahLayers.length > 0) {
+          const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+          const leaders = gsap.utils.toArray<SVGLineElement>('.bedah-leader');
+          const labels = gsap.utils.toArray<HTMLElement>('.bedah-label');
+          const pins = gsap.utils.toArray<SVGGElement>('.bedah-pin');
+
+          bedahLayers.forEach((layer) => {
+            gsap.set(layer, { y: Number(layer.dataset.stackY) });
+          });
+          gsap.set('#bedah-guides', { opacity: 0 });
+          gsap.set(leaders, { strokeDashoffset: 1 });
+          gsap.set(labels, { opacity: 0, x: -14 });
+          gsap.set(pins, { opacity: 0 });
+
+          const teardown = gsap.timeline({
+            scrollTrigger: isDesktop
+              ? {
+                  trigger: '#bedah',
+                  start: 'top top+=72',
+                  end: '+=1400',
+                  pin: true,
+                  scrub: 0.6,
+                  anticipatePin: 1,
+                }
+              : {
+                  trigger: '#bedah-stage',
+                  start: 'top 85%',
+                  end: 'center 45%',
+                  scrub: 0.5,
+                },
+          });
+
+          teardown
+            .to(bedahLayers, { y: 0, duration: 1.4, ease: 'power2.inOut' })
+            .to('#bedah-guides', { opacity: 0.5, duration: 0.4 }, '-=0.4')
+            .to(leaders, { strokeDashoffset: 0, duration: 0.4, stagger: 0.12, ease: 'none' }, '-=0.2')
+            .to(labels, { opacity: 1, x: 0, duration: 0.4, stagger: 0.12, ease: 'power2.out' }, '<0.15')
+            .to(pins, { opacity: 1, duration: 0.4, stagger: 0.12, ease: 'power2.out' }, '<');
+
+          if (isDesktop) {
+            teardown.to({}, { duration: 0.5 });
+          }
+        }
+
+        // 5. Services section: subtle list reveal & estimator card lift
+        const serviceItems = gsap.utils.toArray<HTMLElement>('#panel-hp li');
+        if (serviceItems.length > 0) {
+          gsap.from(serviceItems, {
+            y: 18,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.07,
+            ease: 'power2.out',
+            clearProps: 'all',
+            scrollTrigger: {
+              trigger: '#layanan',
+              start: 'top 82%',
+              once: true,
+            },
+          });
+        }
+
+        const estimatorCard = document.querySelector('#estimasi > div');
+        if (estimatorCard) {
+          gsap.from(estimatorCard, {
+            y: 26,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: '#estimasi',
+              start: 'top 85%',
+              once: true,
+            },
+          });
+        }
+
+        // 6. SOP QC: sheets fade in, checks get drawn one by one, then the stamp lands
+        const qcSheets = gsap.utils.toArray<HTMLElement>('#qc article');
+        qcSheets.forEach((sheet) => {
+          const checks = sheet.querySelectorAll('.qc-check');
+          const stamp = sheet.querySelector('.qc-stamp');
+          const sheetTl = gsap.timeline({ paused: true });
+
+          sheetTl.from(sheet, { y: 28, opacity: 0, duration: 0.5, ease: 'power2.out' });
+          sheetTl.from(checks, { strokeDashoffset: 1, duration: 0.25, stagger: 0.18, ease: 'power1.out' }, '-=0.1');
+          if (stamp) {
+            sheetTl.from(stamp, { scale: 2.6, opacity: 0, rotate: -28, duration: 0.3, ease: 'back.out(2.4)' }, '+=0.05');
+          }
+
+          // Scrolling past a sheet jumps it to its finished state so it can never end half drawn
+          ScrollTrigger.create({
+            trigger: sheet,
+            start: 'top 78%',
+            once: true,
+            onEnter: () => sheetTl.play(),
+          });
+          ScrollTrigger.create({
+            trigger: sheet,
+            start: 'bottom top',
+            onEnter: () => sheetTl.progress(1),
+          });
+        });
+
+        // 7. About Quantum workflow steps + parallax stack
+        const stepCards = gsap.utils.toArray<HTMLElement>('.quantum-step-card');
+        if (stepCards.length > 0) {
+          gsap.from(stepCards, {
+            y: 24,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: 'power2.out',
+            clearProps: 'all',
+            scrollTrigger: {
+              trigger: '#about-parallax-stack',
+              start: 'top 82%',
+              once: true,
+            },
+          });
+        }
+
+        if (window.matchMedia('(min-width: 1024px)').matches) {
+          gsap.to('#about-parallax-stack', {
+            y: -24,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#tentang',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+        }
+
+        // 7. Gallery preview settle on scroll
+        const galleryCards = gsap.utils.toArray<HTMLElement>('#galeri a.group');
+        if (galleryCards.length > 0) {
+          gsap.from(galleryCards, {
+            y: 24,
+            scale: 0.98,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'all',
+            scrollTrigger: {
+              trigger: '#galeri',
+              start: 'top 82%',
+              once: true,
+            },
+          });
+        }
+
+        // 8. Technician cards reveal
+        const techCards = gsap.utils.toArray<HTMLElement>('.tech-card-btn');
+        if (techCards.length > 0) {
+          gsap.from(techCards, {
+            y: 24,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: 'power2.out',
+            clearProps: 'all',
+            scrollTrigger: {
+              trigger: '#teknisi',
+              start: 'top 82%',
+              once: true,
+            },
+          });
+        }
+
+        // 9. Location & Map reveal
+        const locationCols = gsap.utils.toArray<HTMLElement>('#kontak > div');
+        if (locationCols.length > 0) {
+          gsap.from(locationCols, {
+            y: 22,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.12,
+            ease: 'power2.out',
+            clearProps: 'all',
+            scrollTrigger: {
+              trigger: '#lokasi',
+              start: 'top 84%',
+              once: true,
+            },
+          });
+        }
+      });
+
+      // Lazy images and web fonts shift section heights, so pin positions are recalculated once everything loads
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    </script>
+  </body>
+</html>

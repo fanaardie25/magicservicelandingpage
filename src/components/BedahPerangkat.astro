@@ -1,0 +1,157 @@
+---
+import { DEVICE_LAYERS, buildWhatsAppUrl } from '../data/magicService';
+
+const waBedahUrl = buildWhatsAppUrl(
+  'Halo Magic Service Semarang, saya mau tanya kerusakan di bagian HP saya.'
+);
+
+// Spread-state centre Y of each layer inside the 640x640 viewBox (top to bottom)
+const labelTop = [93, 228, 363, 498];
+---
+
+<section
+  id="bedah"
+  class="relative overflow-x-clip border-b border-obsidian/15 bg-signal-yellow text-obsidian lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:items-center"
+>
+  <div class="mx-auto grid w-full max-w-7xl items-center gap-x-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:grid-rows-[1fr_auto_1fr] lg:py-10 lg:px-8">
+    <div class="min-w-0 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
+      <p class="text-sm font-bold text-obsidian/80">Bedah perangkat</p>
+      <h2 class="mt-2 break-words font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-obsidian sm:text-4xl lg:text-[2.75rem]">
+        Kami bongkar sampai ke{' '}
+        <span class="font-normal italic tracking-normal" style="font-family: var(--font-serif-accent);">
+          <span class="text-[1.15em] leading-none">komponennya.</span>
+        </span>
+      </h2>
+      <p class="mt-4 max-w-md text-base leading-relaxed text-obsidian/85 sm:text-lg">
+        Satu HP punya empat lapisan utama. Masing-masing punya masalah yang berbeda, dan cara menanganinya pun berbeda. Scroll untuk melihat HP dibuka lapis demi lapis.
+      </p>
+    </div>
+
+    <div class="min-w-0 pt-8 lg:col-span-7 lg:col-start-6 lg:row-span-3 lg:row-start-1 lg:self-center lg:pt-0">
+      <div
+        id="bedah-stage"
+        class="relative mx-auto aspect-square w-full max-w-[420px] sm:max-w-[520px] lg:h-[min(74svh,620px)] lg:w-auto lg:max-w-none"
+      >
+        <svg
+          viewBox="0 0 640 640"
+          class="absolute inset-0 h-full w-full overflow-visible max-lg:-translate-x-[11%]"
+          role="img"
+          aria-label="Gambar HP terurai menjadi empat lapisan: layar, motherboard, baterai, dan bodi dengan kamera"
+        >
+          <g id="bedah-guides" stroke="#141413" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.5">
+            <line x1="57" y1="147" x2="57" y2="552" />
+            <line x1="152" y1="202" x2="152" y2="607" />
+            <line x1="343" y1="92" x2="343" y2="497" />
+          </g>
+
+          {/* Layers are drawn bottom first so the screen sits on top when stacked */}
+          <g class="bedah-layer" data-stack-y="-159">
+            <g transform="translate(200 525)">
+              <g transform="matrix(0.866 0.5 -0.866 0.5 0 0)">
+                <rect x="-55" y="-110" width="110" height="220" rx="14" fill="#D4D0C7" stroke="#141413" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+                <rect x="-43" y="-98" width="46" height="46" rx="10" fill="#141413" />
+                <circle cx="-30" cy="-85" r="9" fill="#FACC15" stroke="#FAF9F6" stroke-width="2" vector-effect="non-scaling-stroke" />
+                <circle cx="-14" cy="-65" r="9" fill="#FACC15" stroke="#FAF9F6" stroke-width="2" vector-effect="non-scaling-stroke" />
+                <circle cx="0" cy="18" r="13" fill="none" stroke="#141413" stroke-width="2" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </g>
+
+          <g class="bedah-layer" data-stack-y="-46">
+            <g transform="translate(200 390)">
+              <g transform="matrix(0.866 0.5 -0.866 0.5 0 0)">
+                <rect x="-55" y="-110" width="110" height="220" rx="14" fill="#F2EFE6" stroke="#141413" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+                <rect x="-42" y="-92" width="84" height="170" rx="8" fill="#FFFFFF" stroke="#141413" stroke-width="2" vector-effect="non-scaling-stroke" />
+                <path d="M6 -48 L-16 8 H-2 L-8 52 L16 -6 H2 Z" fill="#FACC15" stroke="#141413" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+                <rect x="-14" y="86" width="28" height="12" rx="3" fill="#141413" />
+              </g>
+            </g>
+          </g>
+
+          <g class="bedah-layer" data-stack-y="67">
+            <g transform="translate(200 255)">
+              <g transform="matrix(0.866 0.5 -0.866 0.5 0 0)">
+                <rect x="-55" y="-110" width="110" height="220" rx="12" fill="#141413" stroke="#141413" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+                <path d="M-40 -40 H-8 V-8 H30 M-40 14 H-18 V50 M10 -80 V-50 H40 M-8 60 H34 V84" fill="none" stroke="#FACC15" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="-38" y="-88" width="30" height="30" rx="4" fill="#FACC15" />
+                <rect x="4" y="-30" width="38" height="38" rx="4" fill="#D4D0C7" />
+                <rect x="-40" y="28" width="26" height="26" rx="4" fill="#FACC15" />
+                <rect x="14" y="40" width="22" height="22" rx="4" fill="#D4D0C7" />
+              </g>
+            </g>
+          </g>
+
+          <g class="bedah-layer" data-stack-y="180">
+            <g transform="translate(200 120)">
+              <g transform="matrix(0.866 0.5 -0.866 0.5 0 0)">
+                <rect x="-55" y="-110" width="110" height="220" rx="14" fill="#FAF9F6" stroke="#141413" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+                <rect x="-48" y="-103" width="96" height="206" rx="9" fill="#1F1E1B" />
+                <rect x="-14" y="-99" width="28" height="5" rx="2.5" fill="#FAF9F6" />
+                <path d="M30 -96 L8 -30 L22 -22 L-6 52 L6 60 L-30 100" fill="none" stroke="#FACC15" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+          </g>
+
+          <g id="bedah-leaders" stroke="#141413" stroke-width="2" fill="none" stroke-linecap="round">
+            {labelTop.map((y) => (
+              <line class="bedah-leader" x1="343" y1={y} x2="403" y2={y} pathLength="1" stroke-dasharray="1" />
+            ))}
+          </g>
+
+          {/* Numbered pins tie each layer to the list; only shown below lg where the side labels are hidden */}
+          <g class="lg:hidden">
+            {labelTop.map((y, i) => (
+              <g class="bedah-pin">
+                <circle cx="425" cy={y} r="19" fill="#141413" />
+                <text x="425" y={y} dy="0.35em" text-anchor="middle" font-size="20" font-weight="800" fill="#FACC15" font-family="Manrope, sans-serif">{i + 1}</text>
+              </g>
+            ))}
+          </g>
+        </svg>
+
+        {DEVICE_LAYERS.map((layer, i) => (
+          <div
+            class="bedah-label pointer-events-none absolute hidden w-[34%] -translate-y-1/2 pl-2 lg:block"
+            style={`left: 63%; top: ${(labelTop[i] / 640) * 100}%;`}
+            aria-hidden="true"
+          >
+            <p class="font-display text-sm font-extrabold leading-tight text-obsidian xl:text-base">{layer.title}</p>
+            <p class="mt-0.5 text-xs font-bold leading-snug text-obsidian/85">{layer.problems}</p>
+            <p class="mt-0.5 text-xs leading-snug text-obsidian/80">{layer.handling}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Numbered list for phones and screen readers; the callouts beside the drawing duplicate it on desktop */}
+    <ol class="mt-8 space-y-3 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:sr-only">
+      {DEVICE_LAYERS.map((layer, i) => (
+        <li class="flex items-start gap-3 rounded-2xl bg-obsidian/10 p-4">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-obsidian text-sm font-extrabold text-signal-yellow" aria-hidden="true">{i + 1}</span>
+          <div>
+            <p class="font-display text-base font-extrabold leading-tight text-obsidian">{layer.title}</p>
+            <p class="mt-1 text-sm font-semibold text-obsidian/90">{layer.problems}</p>
+            <p class="mt-0.5 text-sm leading-snug text-obsidian/85">{layer.handling}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:self-start">
+      <a
+        href={waBedahUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-obsidian px-6 py-3 text-sm font-bold text-signal-yellow transition-colors hover:bg-obsidian-soft active:translate-y-px"
+      >
+        Tanya Kerusakan via WhatsApp
+      </a>
+      <a
+        href="#layanan"
+        class="inline-flex min-h-12 items-center justify-center rounded-full border border-obsidian/40 px-6 py-3 text-sm font-bold text-obsidian transition-colors hover:bg-obsidian/10 active:translate-y-px"
+      >
+        Lihat Daftar Layanan
+      </a>
+    </div>
+  </div>
+</section>

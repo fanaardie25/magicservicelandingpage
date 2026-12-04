@@ -1,0 +1,298 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
+import { GALLERY_ITEMS, buildWhatsAppUrl } from '../data/magicService';
+
+const waGalleryUrl = buildWhatsAppUrl(
+  'Halo Magic Service Semarang, saya lihat galeri bengkelnya dan mau tanya soal servis perangkat saya.'
+);
+
+const filterOptions = [
+  { id: 'semua', label: 'Semua Foto' },
+  { id: 'meja-kerja', label: 'Meja Kerja' },
+  { id: 'servis-hp', label: 'Servis HP' },
+  { id: 'servis-laptop', label: 'Servis Laptop' },
+  { id: 'pelatihan-quantum', label: 'Pelatihan Quantum' },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Galeri meja kerja, proses servis HP dan laptop, serta aktivitas LPK Quantum Telecommunication di Magic Service Semarang."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Galeri Bengkel &amp; Pelatihan | Magic Service Semarang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-alabaster text-obsidian antialiased selection:bg-signal-yellow selection:text-obsidian">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-signal-yellow focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-obsidian"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <Navbar activePage="galeri" />
+
+    <main id="main-content">
+      <section class="border-b border-obsidian/10 bg-alabaster-card py-12 text-obsidian sm:py-16">
+        <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div class="max-w-2xl">
+            <div class="h-1.5 w-14 rounded-full bg-signal-yellow" aria-hidden="true"></div>
+            <h1 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-obsidian sm:text-4xl lg:text-5xl">
+              Galeri Meja Servis &amp; Pelatihan Semarang
+            </h1>
+            <p class="mt-3 text-base leading-relaxed text-ink-muted">
+              Dokumentasi peralatan bengkel, proses pengerjaan HP &amp; laptop, serta suasana LPK Quantum Telecommunication Semarang. Klik kartu untuk melihat tampilan penuh.
+            </p>
+          </div>
+          <a
+            href={waGalleryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-signal-yellow px-6 py-3 text-sm font-bold text-obsidian transition-colors hover:bg-signal-yellow-hover"
+          >
+            Tanya Servis via WhatsApp
+          </a>
+        </div>
+      </section>
+
+      <section class="py-12 sm:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori galeri">
+            {filterOptions.map((opt, idx) => (
+              <button
+                type="button"
+                data-filter={opt.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'gallery-filter-btn min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
+                  idx === 0
+                    ? 'border-obsidian bg-signal-yellow font-bold text-obsidian'
+                    : 'border-obsidian/15 bg-white text-ink-muted hover:border-obsidian/40 hover:text-obsidian',
+                ]}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div id="gallery-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {GALLERY_ITEMS.map((item) => (
+              <button
+                type="button"
+                class="gallery-card group flex flex-col overflow-hidden rounded-2xl border border-obsidian/10 bg-white text-left transition-all hover:-translate-y-1 hover:shadow-[0_14px_32px_-12px_rgba(20,20,19,0.16)]"
+                data-category={item.category}
+                data-title={item.title}
+                data-caption={item.caption}
+                data-category-label={item.categoryLabel}
+                data-status={item.statusTag}
+                data-src={item.imageSrc || ''}
+                data-alt={item.imageAlt}
+              >
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-obsidian">
+                  {item.imageSrc ? (
+                    <div class="h-full w-full overflow-hidden transition-transform duration-500 group-hover:scale-105">
+                      <img
+                        src={item.imageSrc}
+                        alt={item.imageAlt}
+                        width="1376"
+                        height="768"
+                        loading="lazy"
+                        class:list={['h-full w-full object-cover', item.cropClass || 'object-center']}
+                      />
+                    </div>
+                  ) : (
+                    <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-obsidian-soft p-6 text-center">
+                      <span class="rounded-full bg-signal-yellow px-3 py-1 text-xs font-bold text-obsidian">
+                        {item.statusTag}
+                      </span>
+                      <span class="text-xs text-stone-light">
+                        Siap diisi foto dokumentasi asli bengkel
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <p class="text-xs font-semibold text-ink-muted">
+                      {item.categoryLabel} · {item.statusTag}
+                    </p>
+                    <h2 class="mt-1 font-display text-lg font-bold text-obsidian">
+                      {item.title}
+                    </h2>
+                    <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                      {item.caption}
+                    </p>
+                  </div>
+                  <p class="mt-4 text-xs font-bold text-obsidian underline decoration-signal-yellow decoration-2 underline-offset-4">
+                    Perbesar foto
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div
+            id="gallery-empty-state"
+            hidden
+            class="mt-8 rounded-2xl border border-obsidian/10 bg-white p-8 text-center"
+          >
+            <p class="font-display text-lg font-bold text-obsidian">
+              Belum ada foto pada kategori ini.
+            </p>
+            <p class="mt-1 text-sm text-ink-muted">
+              Pilih kategori "Semua Foto" untuk melihat seluruh dokumentasi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <dialog
+        id="gallery-lightbox"
+        aria-labelledby="lightbox-title"
+        class="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl border border-obsidian/15 bg-alabaster p-0 text-obsidian shadow-2xl backdrop:bg-obsidian/75"
+      >
+        <div class="flex items-center justify-between border-b border-obsidian/10 bg-white px-6 py-4">
+          <div>
+            <p id="lightbox-category" class="text-xs font-semibold text-ink-muted">
+              Kategori
+            </p>
+            <h2 id="lightbox-title" class="font-display text-lg font-extrabold text-obsidian">
+              Judul Foto
+            </h2>
+          </div>
+          <button
+            id="lightbox-close"
+            type="button"
+            aria-label="Tutup tampilan foto"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-obsidian/20 bg-alabaster px-4 text-sm font-semibold text-obsidian hover:bg-obsidian hover:text-signal-yellow"
+          >
+            Tutup
+          </button>
+        </div>
+        <div class="p-6">
+          <div id="lightbox-media-box" class="overflow-hidden rounded-xl bg-obsidian">
+            <img
+              id="lightbox-img"
+              src=""
+              alt=""
+              width="1376"
+              height="768"
+              class="max-h-[60vh] w-full object-contain"
+            />
+            <div id="lightbox-placeholder" hidden class="flex aspect-[16/9] flex-col items-center justify-center gap-2 p-8 text-center text-alabaster">
+              <span id="lightbox-status-tag" class="rounded-full bg-signal-yellow px-3 py-1 text-xs font-bold text-obsidian">
+                Slot Foto Asli
+              </span>
+              <p class="max-w-md text-sm text-stone-light">
+                Slot ini disiapkan untuk foto dokumentasi asli bengkel Magic Service dan LPK Quantum Telecommunication Semarang.
+              </p>
+            </div>
+          </div>
+          <p id="lightbox-caption" class="mt-4 text-sm leading-relaxed text-ink-muted"></p>
+        </div>
+      </dialog>
+    </main>
+
+    <Footer />
+    <MusicPlayer />
+
+    <script>
+      const filterBtns = document.querySelectorAll<HTMLButtonElement>('.gallery-filter-btn');
+      const cards = document.querySelectorAll<HTMLButtonElement>('.gallery-card');
+      const emptyState = document.getElementById('gallery-empty-state');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.filter || 'semua';
+
+          filterBtns.forEach((other) => {
+            const active = other === btn;
+            other.setAttribute('aria-pressed', String(active));
+            other.classList.toggle('bg-signal-yellow', active);
+            other.classList.toggle('border-obsidian', active);
+            other.classList.toggle('font-bold', active);
+            other.classList.toggle('text-obsidian', active);
+            other.classList.toggle('bg-white', !active);
+            other.classList.toggle('border-obsidian/15', !active);
+            other.classList.toggle('font-semibold', !active);
+            other.classList.toggle('text-ink-muted', !active);
+          });
+
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const match = selected === 'semua' || card.dataset.category === selected;
+            card.hidden = !match;
+            if (match) visibleCount++;
+          });
+
+          if (emptyState) emptyState.hidden = visibleCount > 0;
+        });
+      });
+
+      const lightbox = document.getElementById('gallery-lightbox') as HTMLDialogElement | null;
+      const closeBtn = document.getElementById('lightbox-close');
+      const titleEl = document.getElementById('lightbox-title');
+      const catEl = document.getElementById('lightbox-category');
+      const captionEl = document.getElementById('lightbox-caption');
+      const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+      const placeholderEl = document.getElementById('lightbox-placeholder');
+      const statusTagEl = document.getElementById('lightbox-status-tag');
+      let lastFocusedCard: HTMLElement | null = null;
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          if (!lightbox) return;
+          lastFocusedCard = card;
+
+          const src = card.dataset.src || '';
+          const alt = card.dataset.alt || '';
+          const title = card.dataset.title || '';
+          const caption = card.dataset.caption || '';
+          const catLabel = card.dataset.categoryLabel || '';
+          const status = card.dataset.status || '';
+
+          if (titleEl) titleEl.textContent = title;
+          if (catEl) catEl.textContent = `${catLabel} · ${status}`;
+          if (captionEl) captionEl.textContent = caption;
+          if (statusTagEl) statusTagEl.textContent = status;
+
+          if (src && imgEl && placeholderEl) {
+            imgEl.src = src;
+            imgEl.alt = alt;
+            imgEl.hidden = false;
+            placeholderEl.hidden = true;
+          } else if (imgEl && placeholderEl) {
+            imgEl.hidden = true;
+            placeholderEl.hidden = false;
+          }
+
+          lightbox.showModal();
+          closeBtn?.focus();
+        });
+      });
+
+      closeBtn?.addEventListener('click', () => lightbox?.close());
+      lightbox?.addEventListener('click', (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+      lightbox?.addEventListener('close', () => {
+        lastFocusedCard?.focus();
+      });
+    </script>
+  </body>
+</html>

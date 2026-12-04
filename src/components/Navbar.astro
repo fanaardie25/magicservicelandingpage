@@ -1,0 +1,161 @@
+---
+import { SITE_CONFIG, buildWhatsAppUrl } from '../data/magicService';
+
+interface Props {
+  activePage?: 'home' | 'galeri';
+}
+
+const { activePage = 'home' } = Astro.props;
+
+const waHeroUrl = buildWhatsAppUrl(
+  'Halo Magic Service Semarang, saya mau tanya soal servis HP/Laptop.'
+);
+
+const navLinks = [
+  { href: '/#layanan', label: 'Layanan', active: false },
+  { href: '/#qc', label: 'SOP QC', active: false },
+  { href: '/#tentang', label: 'Quantum Telecom', active: false },
+  { href: '/#teknisi', label: 'Teknisi', active: false },
+  { href: '/galeri', label: 'Galeri', active: activePage === 'galeri' },
+  { href: '/#lokasi', label: 'Lokasi', active: false },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-obsidian/10 bg-alabaster/92 backdrop-blur-md">
+  <div
+    id="scroll-progress-bar"
+    class="h-[3px] w-full origin-left scale-x-0 bg-signal-yellow"
+    aria-hidden="true"
+  ></div>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a
+      href="/"
+      class="group flex min-h-11 items-center gap-3 rounded-lg pr-2 transition-opacity hover:opacity-85"
+      aria-label="Magic Service Semarang, halaman utama"
+    >
+      <span
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-signal-yellow text-obsidian"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.1">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+          <path d="M9.5 12l2-3v2.5h2l-2 3v-2.5h-2z" fill="currentColor" stroke="none" />
+          <path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-tight">
+        <span class="font-display text-base font-extrabold tracking-tight text-obsidian sm:text-lg">
+          {SITE_CONFIG.brandName}
+        </span>
+        <span class="text-[11px] font-medium text-ink-muted">
+          Bagian dari {SITE_CONFIG.parentName}
+        </span>
+      </span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-1 lg:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-semibold transition-colors',
+            link.active
+              ? 'bg-obsidian text-signal-yellow'
+              : 'text-ink-muted hover:bg-alabaster-card hover:text-obsidian',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={waHeroUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden min-h-11 items-center rounded-full bg-signal-yellow px-5 py-2 text-sm font-bold text-obsidian transition-colors hover:bg-signal-yellow-hover active:translate-y-px sm:inline-flex"
+      >
+        Chat WhatsApp
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-obsidian/15 bg-white px-3.5 text-sm font-semibold text-obsidian transition-colors hover:bg-alabaster-card lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-t border-obsidian/10 bg-alabaster px-4 py-4 lg:hidden"
+  >
+    <nav aria-label="Navigasi seluler" class="flex flex-col gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'mobile-nav-link flex min-h-11 items-center justify-between rounded-lg px-3.5 py-2 text-base font-semibold transition-colors',
+            link.active
+              ? 'bg-obsidian text-signal-yellow'
+              : 'text-obsidian hover:bg-alabaster-card',
+          ]}
+        >
+          <span>{link.label}</span>
+        </a>
+      ))}
+      <a
+        href={waHeroUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 flex min-h-12 items-center justify-center rounded-full bg-signal-yellow px-5 py-2.5 text-base font-bold text-obsidian transition-colors hover:bg-signal-yellow-hover"
+      >
+        Tanya Servis via WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggleBtn && drawer) {
+    const closeDrawer = () => {
+      drawer.setAttribute('hidden', '');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeDrawer();
+      } else {
+        drawer.removeAttribute('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    drawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        closeDrawer();
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

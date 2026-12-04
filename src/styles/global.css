@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif-accent: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-alabaster: #FAF9F6;
+  --color-alabaster-card: #F2EFE6;
+  --color-obsidian: #141413;
+  --color-obsidian-soft: #1F1E1B;
+  --color-signal-yellow: #FACC15;
+  --color-signal-yellow-hover: #EAB308;
+  --color-ink-muted: #52504A;
+  --color-stone-light: #D4D0C7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-alabaster);
+    color: var(--color-obsidian);
+    font-family: var(--font-sans);
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Own chevron so the native arrow never wraps below the label */
+  select {
+    appearance: none;
+    height: 2.75rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23141413' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid #141413;
+    outline-offset: 3px;
+  }
+
+  .dark-surface :focus-visible,
+  .dark-surface:focus-visible {
+    outline-color: #FACC15;
+  }
+}
+
+/* Service-ticket motif: dashed tear line with notches clipped by the card edge */
+.ticket {
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-tear {
+  position: relative;
+  border-top: 2px dashed rgba(20, 20, 19, 0.25);
+}
+
+.ticket-tear::before,
+.ticket-tear::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--notch-bg, #FAF9F6);
+  border: 1px solid rgba(20, 20, 19, 0.12);
+}
+
+.ticket-tear::before {
+  left: -12px;
+}
+
+.ticket-tear::after {
+  right: -12px;
+}
+
+/* Barcode strip on technician ID badges */
+.id-barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #141413 0 2px,
+    transparent 2px 4px,
+    #141413 4px 5px,
+    transparent 5px 8px,
+    #141413 8px 11px,
+    transparent 11px 13px,
+    #141413 13px 14px,
+    transparent 14px 17px
+  );
+}
+
+/* Rubber stamp: double ink border, tilted, used for the QC pass mark */
+.stamp {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border: 3px solid #141413;
+  border-radius: 10px;
+  background: #FACC15;
+  color: #141413;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  box-shadow: inset 0 0 0 2px #FACC15, inset 0 0 0 3.5px #141413;
+  transform: rotate(-9deg);
+}
+
+/* Marquee moving left-to-right (berjalan ke kanan) */
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 36s linear infinite;
+}
+
+.marquee-track-right.is-paused {
+  animation-play-state: paused;
+}
+
+.marquee-wrapper:hover .marquee-track-right,
+.marquee-wrapper:focus-within .marquee-track-right {
+  animation-play-state: paused;
+}
+
+@keyframes eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+}
+
+.is-playing .eq-bar-1 {
+  animation: eq-pulse 0.8s ease-in-out infinite;
+}
+.is-playing .eq-bar-2 {
+  animation: eq-pulse 0.65s ease-in-out 0.15s infinite;
+}
+.is-playing .eq-bar-3 {
+  animation: eq-pulse 0.9s ease-in-out 0.3s infinite;
+}
+
+/* Hero photo continuous bounce (owner override of R-19, with pause control and reduced-motion stop for R-39) */
+@keyframes hero-photo-bounce {
+  0%, 100% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+  }
+  45% {
+    transform: translateY(-12px);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  72% {
+    transform: translateY(2px);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  86% {
+    transform: translateY(-4px);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+}
+
+.hero-photo-bounce {
+  animation: hero-photo-bounce 2.6s infinite;
+  will-change: transform;
+}
+
+.hero-photo-bounce.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track-right {
+    animation: none !important;
+    transform: translateX(0) !important;
+  }
+  .hero-photo-bounce {
+    animation: none !important;
+    transform: none !important;
+  }
+  .is-playing .eq-bar-1,
+  .is-playing .eq-bar-2,
+  .is-playing .eq-bar-3 {
+    animation: none !important;
+    transform: scaleY(0.75);
+  }
+}
