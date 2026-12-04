@@ -10,6 +10,7 @@ import QcSopSection from '../components/QcSopSection.astro';
 import AboutQuantum from '../components/AboutQuantum.astro';
 import GalleryPreview from '../components/GalleryPreview.astro';
 import TechniciansSection from '../components/TechniciansSection.astro';
+import GoogleReviewsSection from '../components/GoogleReviewsSection.astro';
 import LocationContact from '../components/LocationContact.astro';
 import Footer from '../components/Footer.astro';
 import MusicPlayer from '../components/MusicPlayer.astro';
@@ -53,6 +54,7 @@ import MusicPlayer from '../components/MusicPlayer.astro';
       <AboutQuantum />
       <GalleryPreview />
       <TechniciansSection />
+      <GoogleReviewsSection />
       <LocationContact />
     </main>
 
@@ -363,6 +365,31 @@ import MusicPlayer from '../components/MusicPlayer.astro';
               start: 'top 82%',
               once: true,
             },
+          });
+        }
+
+        // 8b. Google Reviews staggered reveal with scroll-past completion safety
+        const reviewCards = gsap.utils.toArray<HTMLElement>('.review-card');
+        if (reviewCards.length > 0) {
+          const revTl = gsap.timeline({ paused: true });
+          revTl.from(reviewCards, {
+            y: 22,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          });
+          ScrollTrigger.create({
+            trigger: '#ulasan',
+            start: 'top 82%',
+            once: true,
+            onEnter: () => revTl.play(),
+          });
+          ScrollTrigger.create({
+            trigger: '#ulasan',
+            start: 'bottom top',
+            onEnter: () => revTl.progress(1),
           });
         }
 

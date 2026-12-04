@@ -413,3 +413,79 @@ export const WHY_US_ITEMS: WhyUsItem[] = [
     tag: 'Part Terbuka',
   },
 ];
+
+export interface GoogleReview {
+  id: string;
+  author: string;
+  initials: string;
+  rating: 5;
+  timeAgo: string;
+  text: string;
+  featured?: 'dark' | 'warm';
+  highlightLabel?: string;
+}
+
+export const GOOGLE_REVIEWS_META = {
+  placeName: 'magic service banyumanik',
+  ratingDisplay: '4,7',
+  totalReviews: 603,
+  fiveStarCount: 554,
+  mapsUrl:
+    'https://www.google.com/maps/place/magic+service+banyumanik/@-7.0644424,110.4165375,17z/data=!4m8!3m7!1s0x2e70895a2fd701b3:0x4e0958c89b4d28fa!8m2!3d-7.0644424!4d110.4165375!9m1!1b1!16s%2Fg%2F11m_qcl4qs',
+};
+
+// Verified 5-star public reviews sourced verbatim from Google Maps (magic service banyumanik)
+export const GOOGLE_REVIEWS: GoogleReview[] = [
+  {
+    id: 'rev-bebas-pulsa',
+    author: 'Bebas Pulsa',
+    initials: 'BP',
+    rating: 5,
+    timeAgo: '7 bulan lalu',
+    text: 'Bisa dikatakan saya udah beberapa kali service di magic service banyumanik dengan hp berbeda dan kerusakan berbeda, selalu tidak ada kendala yang terjadi setiap selesai di magic service. Aman dan ramah juga mbak sm mas² nya. Sukses buat magic service ya',
+    featured: 'dark',
+    highlightLabel: 'Pelanggan Berulang',
+  },
+  {
+    id: 'rev-heri-candra',
+    author: 'Heri Candra',
+    initials: 'HC',
+    rating: 5,
+    timeAgo: '10 bulan lalu',
+    text: 'Alhamdulillah service HP. Toko recomended untuk service dan lengkap dengan kursus teknisi smartphone. Terima kasih keramahannya.',
+    featured: 'warm',
+    highlightLabel: 'Servis & Kursus Teknisi',
+  },
+  {
+    id: 'rev-candra-wibowo',
+    author: 'Candra Wibowo',
+    initials: 'CW',
+    rating: 5,
+    timeAgo: '2 minggu lalu',
+    text: 'Pelayanan bagus banget, mbak nya ramah, teknisinya cekatan bisa solve masalah hape saya soal rumah sim card nyangkut.',
+  },
+  {
+    id: 'rev-thalica-safaluna',
+    author: 'thalica Safaluna',
+    initials: 'TS',
+    rating: 5,
+    timeAgo: 'sebulan lalu',
+    text: '3x service,pengerjaan rapi ada garansi juga,banyak diskon nya',
+  },
+  {
+    id: 'rev-rudi-rudiansyah',
+    author: 'Rudi Rudiansyah',
+    initials: 'RR',
+    rating: 5,
+    timeAgo: '7 bulan lalu',
+    text: 'Magic servis Banyumanik. Tempatnya servis handphone dan laptop berkualitas. Bergaransi menerima berbagai kerusakan handphone dan laptop.',
+  },
+  {
+    id: 'rev-agam-febri',
+    author: 'Agam Febri',
+    initials: 'AF',
+    rating: 5,
+    timeAgo: '2 minggu lalu',
+    text: 'Teknisi yang berpengalaman dan hasil yang memuaskan',
+  },
+];
