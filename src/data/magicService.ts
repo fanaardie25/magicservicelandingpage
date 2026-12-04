@@ -51,6 +51,8 @@ export interface GalleryItem {
 export const SITE_CONFIG = {
   brandName: 'Magic Service',
   parentName: 'Quantum Telecommunication',
+  logoSrc: '/images/logo/magic.png',
+  logoAlt: 'Logo Magic Service',
   parentTagline: 'LPK Teknisi Handphone Semarang',
   // TODO: Ganti nomor WhatsApp placeholder dengan nomor resmi Magic Service (format 628...)
   whatsappNumber: '6281200000000',
@@ -69,11 +71,12 @@ export function buildWhatsAppUrl(message: string): string {
 export const SPARE_PART_BRANDS: BrandMark[] = [
   { name: 'BT-ACC', logoSrc: '/images/brands/bt-acc.png', width: 2560, height: 2324 },
   { name: 'Braderparts', logoSrc: '/images/brands/braderparts.png', width: 212, height: 53 },
-  { name: 'Meeto', logoSrc: '/images/brands/meeto.svg', width: 180, height: 52 },
+  { name: 'Meeto', logoSrc: '/images/brands/meeto.png', width: 180, height: 1000 },
   { name: 'OG', logoSrc: '/images/brands/og.svg', width: 132, height: 52 },
   { name: 'Sunshine', logoSrc: '/images/brands/sunshine.png', width: 404, height: 104 },
   { name: 'Pozi', logoSrc: '/images/brands/pozi.svg', width: 140, height: 52 },
   { name: 'Shinestar', logoSrc: '/images/brands/shinestar.svg', width: 198, height: 52 },
+  { name: 'quantum', logoSrc: '/images/brands/quantum-logo-color.webp', width: 198, height: 52 },
 ];
 
 export interface DeviceLayer {
