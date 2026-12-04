@@ -58,13 +58,14 @@ export const SITE_CONFIG = {
   logoAlt: 'Logo Magic Service',
   parentTagline: 'LPK Teknisi Handphone Semarang',
   // TODO: Ganti nomor WhatsApp placeholder dengan nomor resmi Magic Service (format 628...)
-  whatsappNumber: '6281200000000',
+  whatsappNumber: '628989778899',
   whatsappDisplay: '+62 812-0000-0000 (Placeholder)',
-  addressDisplay: 'Jl. Contoh Raya No. 12, Semarang, Jawa Tengah (Ganti Alamat Asli)',
-  hoursDisplay: 'Senin - Sabtu, 09.00 - 20.00 WIB (Contoh Jam Operasional)',
-  googleMapsUrl: 'https://maps.google.com/?q=Semarang,+Jawa+Tengah',
+  addressDisplay: 'Jl. Bina Remaja No.4, Srondol Wetan, Kec. Banyumanik, Kota Semarang, Jawa Tengah 50263',
+  hoursDisplay: 'Senin - MInggu 09.00 - 20.00 WIB',
+  googleMapsUrl:
+    'https://www.google.com/maps/place/magic+service+banyumanik/@-7.0644424,110.4165375,17z/data=!4m8!3m7!1s0x2e70895a2fd701b3:0x4e0958c89b4d28fa!8m2!3d-7.0644424!4d110.4165375!16s%2Fg%2F11m_qcl4qs',
   googleMapsEmbedUrl:
-    'https://www.google.com/maps?q=Semarang,+Jawa+Tengah&output=embed',
+    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3959.5294291032533!2d110.4165375!3d-7.0644424!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e70895a2fd701b3%3A0x4e0958c89b4d28fa!2smagic%20service%20banyumanik!5e0!3m2!1sid!2sid!4v1796390917871!5m2!1sid!2sid',
 };
 
 export function buildWhatsAppUrl(message: string): string {
