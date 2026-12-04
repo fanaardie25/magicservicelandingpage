@@ -1,0 +1,359 @@
+---
+import { SERVICE_FLOW_STEPS, buildWhatsAppUrl } from '../data/magicService';
+
+const waFlowUrl = buildWhatsAppUrl(
+  'Halo Magic Service Semarang, saya mau konsultasi keluhan perangkat sebelum datang ke bengkel.'
+);
+---
+
+<section id="alur-servis" class="border-y border-obsidian/10 bg-alabaster-card py-16 text-obsidian sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="text-sm font-bold text-ink-muted">Alur servis di Magic Service</p>
+        <h2 class="mt-2 break-words font-display text-2xl font-extrabold leading-tight tracking-tight text-obsidian sm:text-3xl lg:text-4xl">
+          Dari datang sampai{' '}
+          <span
+            class="font-bold tracking-tight [box-decoration-break:clone] bg-[linear-gradient(transparent_64%,#FACC15_64%,#FACC15_92%,transparent_92%)]"
+            style="font-family: var(--font-accent);"
+          >
+            unit kembali normal.
+          </span>
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Setiap HP atau laptop yang masuk melewati lima tahap jelas di meja bengkel kami, dari cerita keluhan dan QC masuk sampai tes ulang sebelum Anda bawa pulang.
+        </p>
+      </div>
+
+      <a
+        href={waFlowUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-obsidian px-6 py-3 text-sm font-bold text-alabaster transition-colors hover:bg-obsidian-soft active:translate-y-px"
+      >
+        Mulai Konsultasi via WhatsApp
+      </a>
+    </div>
+
+    {/* Mobile step selector pills (< lg) */}
+    <div
+      class="mt-8 flex flex-wrap gap-2 lg:hidden"
+      role="group"
+      aria-label="Pilih tahap alur servis"
+    >
+      {SERVICE_FLOW_STEPS.map((step, index) => (
+        <button
+          type="button"
+          data-flow-trigger={index}
+          data-active={index === 0 ? 'true' : 'false'}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          aria-current={index === 0 ? 'step' : undefined}
+          class="flow-pill inline-flex min-h-11 items-center gap-2 rounded-full border border-obsidian/15 bg-white px-3.5 py-2 text-xs font-bold text-obsidian transition-colors hover:border-obsidian/35 data-[active=true]:border-obsidian data-[active=true]:bg-obsidian data-[active=true]:text-alabaster"
+        >
+          <span class="font-mono text-[11px] font-bold text-ink-muted [.flow-pill[data-active=true]_&]:text-signal-yellow">
+            {step.step}
+          </span>
+          <span>{step.shortLabel}</span>
+        </button>
+      ))}
+    </div>
+
+    {/* Workshop Route Board + Live Perforated Ticket Inspector */}
+    <div class="mt-6 grid items-start gap-6 lg:mt-10 lg:grid-cols-12 lg:gap-8">
+      {/* Left: Desktop connected 5-station rail */}
+      <ol
+        class="relative hidden space-y-2.5 lg:col-span-5 lg:block before:pointer-events-none before:absolute before:top-8 before:bottom-8 before:left-[1.9rem] before:w-[2px] before:bg-obsidian/15"
+        aria-label="Tahapan alur servis"
+      >
+        {SERVICE_FLOW_STEPS.map((step, index) => (
+          <li class="flow-rail-item relative">
+            <button
+              type="button"
+              data-flow-trigger={index}
+              data-active={index === 0 ? 'true' : 'false'}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              aria-current={index === 0 ? 'step' : undefined}
+              class="group flex min-h-[4.5rem] w-full items-center gap-4 rounded-2xl border border-obsidian/12 bg-white/90 px-4 py-3.5 text-left text-obsidian transition-all hover:border-obsidian/35 hover:bg-white data-[active=true]:border-obsidian data-[active=true]:bg-obsidian data-[active=true]:text-alabaster data-[active=true]:shadow-[0_14px_30px_-14px_rgba(20,20,19,0.45)]"
+            >
+              <span
+                class="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-obsidian/12 bg-alabaster-card text-obsidian transition-colors group-data-[active=true]:border-signal-yellow group-data-[active=true]:bg-signal-yellow group-data-[active=true]:text-obsidian"
+                aria-hidden="true"
+              >
+                {step.id === 'intake' && (
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 5.5h15a1.5 1.5 0 011.5 1.5v8.5a1.5 1.5 0 01-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 013 15.5V7a1.5 1.5 0 011.5-1.5z" fill="currentColor" fill-opacity="0.12" />
+                    <path d="M8 10h8M8 13.2h5" />
+                  </svg>
+                )}
+                {step.id === 'qc-in' && (
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="4" width="14" height="17" rx="2.2" fill="currentColor" fill-opacity="0.12" />
+                    <path d="M9 4V2.8h6V4" />
+                    <path d="M8.5 11.5l2 2 4.5-4.5" stroke-width="2.2" />
+                    <path d="M8.5 16.5h7" />
+                  </svg>
+                )}
+                {step.id === 'quote' && (
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 3.5h12v17l-2.2-1.5-1.9 1.5-1.9-1.5-1.9 1.5-1.9-1.5L6 20.5v-17z" fill="currentColor" fill-opacity="0.12" />
+                    <path d="M9 8.5h6M9 12h4" />
+                    <path d="M12.5 15.2l1.4 1.4 2.8-2.9" stroke-width="2.2" />
+                  </svg>
+                )}
+                {step.id === 'repair' && (
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a4 4 0 00-5.4 5.4L4.2 16.8a1.8 1.8 0 002.5 2.5l5.1-5.1a4 4 0 005.4-5.4l-2.1 2.1-2.5-2.5 2.1-2.1z" fill="currentColor" fill-opacity="0.12" />
+                    <path d="M16.5 14.5l3 3" />
+                  </svg>
+                )}
+                {step.id === 'handover' && (
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.8l7.5 3.1v5.6c0 4.9-3.2 8.7-7.5 10.2-4.3-1.5-7.5-5.3-7.5-10.2V5.9L12 2.8z" fill="currentColor" fill-opacity="0.12" />
+                    <path d="M8.8 12.2l2.3 2.3 4.4-4.7" stroke-width="2.3" />
+                  </svg>
+                )}
+              </span>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink-muted group-data-[active=true]:text-signal-yellow">
+                    Tahap {step.step}
+                  </span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-muted/80 group-data-[active=true]:text-stone-light">
+                    {step.shortLabel}
+                  </span>
+                </div>
+                <p class="mt-0.5 truncate font-display text-[15px] font-extrabold leading-snug">
+                  {step.title}
+                </p>
+              </div>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      {/* Right: Perforated live Service Ticket Inspector */}
+      <div
+        class="flow-inspector ticket min-w-0 rounded-2xl border border-obsidian/14 bg-white shadow-[0_18px_40px_-20px_rgba(20,20,19,0.22)] lg:col-span-7"
+        style="--notch-bg:#F2EFE6;"
+      >
+        {/* Dark workshop ticket header strip */}
+        <div class="dark-surface flex flex-wrap items-center justify-between gap-3 bg-obsidian px-5 py-4 text-alabaster sm:px-8">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-signal-yellow" aria-hidden="true"></span>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wide text-alabaster">
+              Kartu Alur Servis
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="flow-stage-counter" class="font-mono text-xs font-bold text-signal-yellow">
+              TAHAP 01 / 05
+            </span>
+            <div class="flex items-center gap-1" aria-hidden="true">
+              {SERVICE_FLOW_STEPS.map((step, index) => (
+                <span
+                  data-flow-progress={index}
+                  data-filled={index === 0 ? 'true' : 'false'}
+                  class="h-1.5 w-4 rounded-full bg-white/20 transition-colors data-[filled=true]:bg-signal-yellow sm:w-5"
+                ></span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* All 5 stage panels pre-rendered in SSR HTML; toggled cleanly via hidden */}
+        <div aria-live="polite">
+          {SERVICE_FLOW_STEPS.map((step, index) => (
+            <article
+              data-flow-panel={index}
+              hidden={index !== 0}
+              class="px-5 pt-6 pb-2 sm:px-8 sm:pt-7"
+            >
+              <div class="flex items-start gap-4">
+                <span
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-signal-yellow text-obsidian sm:h-14 sm:w-14"
+                  aria-hidden="true"
+                >
+                  {step.id === 'intake' && (
+                    <svg viewBox="0 0 24 24" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4.5 5.5h15a1.5 1.5 0 011.5 1.5v8.5a1.5 1.5 0 01-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 013 15.5V7a1.5 1.5 0 011.5-1.5z" fill="currentColor" fill-opacity="0.14" />
+                      <path d="M8 10h8M8 13.2h5" />
+                    </svg>
+                  )}
+                  {step.id === 'qc-in' && (
+                    <svg viewBox="0 0 24 24" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="4" width="14" height="17" rx="2.2" fill="currentColor" fill-opacity="0.14" />
+                      <path d="M9 4V2.8h6V4" />
+                      <path d="M8.5 11.5l2 2 4.5-4.5" stroke-width="2.2" />
+                      <path d="M8.5 16.5h7" />
+                    </svg>
+                  )}
+                  {step.id === 'quote' && (
+                    <svg viewBox="0 0 24 24" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 3.5h12v17l-2.2-1.5-1.9 1.5-1.9-1.5-1.9 1.5-1.9-1.5L6 20.5v-17z" fill="currentColor" fill-opacity="0.14" />
+                      <path d="M9 8.5h6M9 12h4" />
+                      <path d="M12.5 15.2l1.4 1.4 2.8-2.9" stroke-width="2.2" />
+                    </svg>
+                  )}
+                  {step.id === 'repair' && (
+                    <svg viewBox="0 0 24 24" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14.7 6.3a4 4 0 00-5.4 5.4L4.2 16.8a1.8 1.8 0 002.5 2.5l5.1-5.1a4 4 0 005.4-5.4l-2.1 2.1-2.5-2.5 2.1-2.1z" fill="currentColor" fill-opacity="0.14" />
+                      <path d="M16.5 14.5l3 3" />
+                    </svg>
+                  )}
+                  {step.id === 'handover' && (
+                    <svg viewBox="0 0 24 24" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.8l7.5 3.1v5.6c0 4.9-3.2 8.7-7.5 10.2-4.3-1.5-7.5-5.3-7.5-10.2V5.9L12 2.8z" fill="currentColor" fill-opacity="0.14" />
+                      <path d="M8.8 12.2l2.3 2.3 4.4-4.7" stroke-width="2.3" />
+                    </svg>
+                  )}
+                </span>
+
+                <div class="min-w-0 flex-1">
+                  <p class="font-mono text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                    Tahap {step.step} · {step.shortLabel}
+                  </p>
+                  <h3 class="mt-1 font-display text-xl font-extrabold leading-snug text-obsidian sm:text-2xl">
+                    {step.title}
+                  </h3>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                {step.summary}
+              </p>
+
+              <div class="mt-5 rounded-xl border border-obsidian/10 bg-alabaster p-4 sm:p-5">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+                  Yang dilakukan di tahap ini
+                </p>
+                <ul class="mt-3 space-y-2.5">
+                  {step.checks.map((item) => (
+                    <li class="flex items-start gap-3">
+                      <span
+                        class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-obsidian text-signal-yellow"
+                        aria-hidden="true"
+                      >
+                        <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3.5 8.3l2.8 2.8 6.2-6.4" />
+                        </svg>
+                      </span>
+                      <span class="text-sm font-medium leading-snug text-obsidian">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="ticket-tear -mx-5 my-6 sm:-mx-8" aria-hidden="true"></div>
+
+              <div class="flex min-h-14 flex-wrap items-center justify-between gap-4 pb-4">
+                <div>
+                  <p class="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+                    Hasil tahap {step.step}
+                  </p>
+                  <p class="mt-0.5 text-sm font-bold text-obsidian">
+                    {step.outputLabel}
+                  </p>
+                </div>
+
+                {step.showStamp ? (
+                  <span class="stamp" aria-label="Stempel QC lulus">QC Lulus</span>
+                ) : (
+                  <span class="rounded-lg border border-obsidian/15 bg-alabaster px-3 py-1.5 font-mono text-[11px] font-semibold text-ink-muted">
+                    Lanjut ke Tahap 0{index + 2}
+                  </span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Stepper prev/next navigation footer */}
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-obsidian/10 bg-alabaster px-5 py-4 sm:px-8">
+          <button
+            id="flow-prev-btn"
+            type="button"
+            disabled
+            class="inline-flex min-h-11 items-center gap-2 rounded-full border border-obsidian/20 bg-white px-4 py-2 text-sm font-bold text-obsidian transition-colors hover:bg-alabaster-card disabled:opacity-45"
+          >
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.5 5l-5 5 5 5" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button
+            id="flow-next-btn"
+            type="button"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full bg-obsidian px-5 py-2 text-sm font-bold text-alabaster transition-colors hover:bg-obsidian-soft disabled:opacity-45"
+          >
+            <span>Tahap Berikutnya</span>
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.5 5l5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const flowSection = document.getElementById('alur-servis');
+  if (flowSection) {
+    const triggers = Array.from(flowSection.querySelectorAll<HTMLButtonElement>('[data-flow-trigger]'));
+    const panels = Array.from(flowSection.querySelectorAll<HTMLElement>('[data-flow-panel]'));
+    const progressBars = Array.from(flowSection.querySelectorAll<HTMLElement>('[data-flow-progress]'));
+    const counter = document.getElementById('flow-stage-counter');
+    const prevBtn = document.getElementById('flow-prev-btn') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('flow-next-btn') as HTMLButtonElement | null;
+
+    const total = panels.length;
+    let activeIndex = 0;
+
+    const renderStep = (nextIndex: number) => {
+      if (nextIndex < 0 || nextIndex >= total) return;
+      activeIndex = nextIndex;
+
+      triggers.forEach((btn) => {
+        const idx = Number(btn.dataset.flowTrigger);
+        const isActive = idx === activeIndex;
+        btn.dataset.active = isActive ? 'true' : 'false';
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.setAttribute('aria-current', 'step');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+
+      panels.forEach((panel, idx) => {
+        panel.hidden = idx !== activeIndex;
+      });
+
+      progressBars.forEach((bar, idx) => {
+        bar.dataset.filled = idx <= activeIndex ? 'true' : 'false';
+      });
+
+      if (counter) {
+        counter.textContent = `TAHAP 0${activeIndex + 1} / 0${total}`;
+      }
+
+      if (prevBtn) prevBtn.disabled = activeIndex === 0;
+      if (nextBtn) nextBtn.disabled = activeIndex === total - 1;
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.flowTrigger);
+        if (!Number.isNaN(idx)) renderStep(idx);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => renderStep(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => renderStep(activeIndex + 1));
+  }
+</script>

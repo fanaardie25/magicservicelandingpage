@@ -28,12 +28,15 @@ export interface BrandMark {
   height: number;
 }
 
-export interface QcStage {
-  id: 'before' | 'after';
-  badge: string;
+export interface ServiceFlowStep {
+  step: string;
+  id: 'intake' | 'qc-in' | 'quote' | 'repair' | 'handover';
+  shortLabel: string;
   title: string;
-  subtitle: string;
-  items: { label: string; detail: string }[];
+  summary: string;
+  checks: string[];
+  outputLabel: string;
+  showStamp?: boolean;
 }
 
 export interface GalleryItem {
@@ -167,54 +170,77 @@ export const LAPTOP_SERVICES: ServiceItem[] = [
   },
 ];
 
-export const QC_STAGES: QcStage[] = [
+export const SERVICE_FLOW_STEPS: ServiceFlowStep[] = [
   {
-    id: 'before',
-    badge: 'TAHAP 01 · SEBELUM BONKAR',
-    title: 'SOP QC Masuk (Kondisi Awal Unit)',
-    subtitle: 'Semua fungsi dicek dan dicatat di depan pelanggan sebelum unit masuk meja kerja, jadi tidak ada salah paham soal kondisi awal.',
-    items: [
-      {
-        label: 'Fisik Bodi, Layar & Tombol',
-        detail: 'Catat retak, goresan, baut hilang, serta respons tombol power dan volume.',
-      },
-      {
-        label: 'Fungsi Kamera, Speaker & Mic',
-        detail: 'Tes kamera depan-belakang, suara dering, ear-piece, dan mikrofon panggilan.',
-      },
-      {
-        label: 'Sinyal, WiFi & Bluetooth',
-        detail: 'Pastikan kartu SIM terbaca, jaringan seluler normal, dan koneksi nirkabel aktif.',
-      },
-      {
-        label: 'Arus Charger & Persentase Baterai',
-        detail: 'Ukur apakah arus pengisian masuk normal atau memang jalur cas sudah putus.',
-      },
+    step: '01',
+    id: 'intake',
+    shortLabel: 'Cerita Keluhan',
+    title: 'Datang & Ceritakan Keluhan Unit',
+    summary:
+      'Bawa HP atau laptop Anda langsung ke meja penerimaan Magic Service (atau mulai tanya lewat WhatsApp dulu). Ceritakan kronologi kerusakan seperti jatuh, kena air, mati mendadak, atau layar bergaris.',
+    checks: [
+      'Penerimaan unit di meja depan bersama staf dan teknisi',
+      'Pencatatan keluhan utama dan gejala yang dirasakan pemilik',
+      'Penjelasan awal apakah kasus umum bisa langsung ditunggu',
     ],
+    outputLabel: 'Tiket penerimaan unit tercatat',
   },
   {
-    id: 'after',
-    badge: 'TAHAP 02 · SESUDAH SERVIS',
-    title: 'SOP QC Keluar (Siap Serah Terima)',
-    subtitle: 'Setelah perbaikan selesai, teknisi wajib menguji ulang seluruh fungsi perangkat sebelum menghubungi Anda untuk pengambilan.',
-    items: [
-      {
-        label: 'Validasi Masalah Utama Tuntas',
-        detail: 'Pastikan keluhan awal (layar, cas, panas, atau sinyal) benar-benar pulih normal.',
-      },
-      {
-        label: 'Tes Sentuh, Warna & Sensor',
-        detail: 'Uji sentuhan layar di semua sudut, sensor kedekatan saat telepon, dan kecerahan.',
-      },
-      {
-        label: 'Uji Beban & Kestabilan Suhu',
-        detail: 'Laptop dan HP diuji nyala stabil agar tidak mati mendadak atau overheat saat dipakai.',
-      },
-      {
-        label: 'Kerapian Rakit & Nota Servis',
-        detail: 'Semua baut dan lem terpasang rapi, lalu unit diserahkan bersama nota rincian pengerjaan.',
-      },
+    step: '02',
+    id: 'qc-in',
+    shortLabel: 'QC Masuk',
+    title: 'QC Masuk & Cek Alat Ukur',
+    summary:
+      'Sebelum perangkat dibongkar, seluruh fungsi dasar dicek di depan mata agar kondisi awal jelas dan tidak ada salah paham. Teknisi juga mengukur arus daya serta jalur tegangan untuk menemukan sumber kerusakan.',
+    checks: [
+      'Cek kondisi fisik bodi, layar, tombol, kamera, speaker, dan sinyal',
+      'Ukur arus pengisian baterai dan jalur power pakai alat ukur',
+      'Catatan kondisi awal disetujui bersama pemilik unit',
     ],
+    outputLabel: 'Lembar QC Masuk tersimpan',
+  },
+  {
+    step: '03',
+    id: 'quote',
+    shortLabel: 'Estimasi Biaya',
+    title: 'Konfirmasi Biaya & Estimasi Waktu',
+    summary:
+      'Setelah penyebab kerusakan dipastikan, kami jelaskan bagian mana yang perlu diperbaiki atau diganti beserta rincian biayanya. Tidak ada pengerjaan sepihak sebelum Anda setuju.',
+    checks: [
+      'Penjelasan sumber kerusakan dengan bahasa yang mudah dipahami',
+      'Rincian biaya perbaikan dan estimasi lama pengerjaan disampaikan di awal',
+      'Unit baru masuk meja pengerjaan setelah disetujui pemilik',
+    ],
+    outputLabel: 'Biaya & jadwal disepakati di depan',
+  },
+  {
+    step: '04',
+    id: 'repair',
+    shortLabel: 'Pengerjaan',
+    title: 'Ditangani Teknisi Bersertifikat',
+    summary:
+      'Unit dikerjakan oleh teknisi lulusan LPK Quantum Telecommunication Semarang menggunakan mikroskop stereo, solder uap terkalibrasi, dan prosedur kerja yang menjaga kebersihan papan mesin serta privasi data.',
+    checks: [
+      'Pengerjaan komponen halus atau ganti modul sesuai prosedur bengkel',
+      'Perbaikan ringan seperti layar, baterai, atau port cas bisa ditunggu',
+      'Data pribadi pelanggan tidak dibuka-buka dan tidak di-reset tanpa izin',
+    ],
+    outputLabel: 'Unit selesai dirakit rapi',
+  },
+  {
+    step: '05',
+    id: 'handover',
+    shortLabel: 'QC & Ambil',
+    title: 'QC Keluar & Pengembalian Unit',
+    summary:
+      'Selesai diperbaiki, perangkat wajib melewati pengecekan ulang menyeluruh sebelum kami hubungi untuk diambil. Anda juga bisa mengetes langsung di meja serah terima bersama nota garansi tertulis.',
+    checks: [
+      'Uji ulang masalah utama serta tes sentuh, suara, kamera, sinyal, dan suhu',
+      'Cek kerapian baut, lem layar, dan kebersihan bodi perangkat',
+      'Penyerahan unit kembali bersama nota rincian dan garansi servis tertulis',
+    ],
+    outputLabel: 'Unit normal & nota garansi diserahkan',
+    showStamp: true,
   },
 ];
 
@@ -369,7 +395,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 ];
 
 export interface WhyUsItem {
-  id: 'wait' | 'price' | 'academy' | 'parts';
+  id: 'wait' | 'price' | 'academy' | 'privacy';
   title: string;
   detail: string;
   tag: string;
@@ -406,11 +432,11 @@ export const WHY_US_ITEMS: WhyUsItem[] = [
     tag: 'Standar Pelatihan',
   },
   {
-    id: 'parts',
-    title: 'Pilihan Grade Sparepart Transparan',
+    id: 'privacy',
+    title: 'Privasi Data Pelanggan Terjaga',
     detail:
-      'Kami jelaskan perbedaan kualitas komponen dari brand seperti BT-ACC, Braderparts, Meeto, OG, Pozi, hingga Shinestar agar pas dengan kebutuhan Anda.',
-    tag: 'Part Terbuka',
+      'File, foto, dan akun di HP atau laptop Anda tidak dibuka-buka dan tidak di-reset sembarangan. Jika memang perlu reset sistem, kami konfirmasi lebih dulu.',
+    tag: 'Data Aman',
   },
 ];
 

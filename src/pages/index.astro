@@ -6,7 +6,7 @@ import SparepartMarquee from '../components/SparepartMarquee.astro';
 import BedahPerangkat from '../components/BedahPerangkat.astro';
 import WhyUsSection from '../components/WhyUsSection.astro';
 import ServicesAndEstimator from '../components/ServicesAndEstimator.astro';
-import QcSopSection from '../components/QcSopSection.astro';
+import ServiceFlowSection from '../components/ServiceFlowSection.astro';
 import AboutQuantum from '../components/AboutQuantum.astro';
 import GalleryPreview from '../components/GalleryPreview.astro';
 import TechniciansSection from '../components/TechniciansSection.astro';
@@ -23,7 +23,7 @@ import MusicPlayer from '../components/MusicPlayer.astro';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Magic Service Semarang, servis HP dan laptop terpercaya diatasi teknisi bersertifikat dari LPK Quantum Telecommunication Semarang. SOP QC sebelum dan sesudah servis."
+      content="Magic Service Semarang, servis HP dan laptop terpercaya ditangani teknisi bersertifikat dari LPK Quantum Telecommunication Semarang dengan alur servis dan QC yang jelas."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Magic Service Semarang | Servis HP &amp; Laptop (Quantum Telecommunication)</title>
@@ -50,7 +50,7 @@ import MusicPlayer from '../components/MusicPlayer.astro';
       <BedahPerangkat />
       <WhyUsSection />
       <ServicesAndEstimator />
-      <QcSopSection />
+      <ServiceFlowSection />
       <AboutQuantum />
       <GalleryPreview />
       <TechniciansSection />
@@ -94,18 +94,7 @@ import MusicPlayer from '../components/MusicPlayer.astro';
           clearProps: 'transform',
         });
 
-        // 3. Hero stamp lands after the copy settles
-        gsap.from('.hero-stamp', {
-          scale: 2.6,
-          opacity: 0,
-          rotate: -30,
-          delay: 1.1,
-          duration: 0.35,
-          ease: 'back.out(2.4)',
-          clearProps: 'transform,opacity',
-        });
-
-        // 3b. Hero multi-layer parallax scrub
+        // 3. Hero multi-layer parallax scrub
         const heroImg = document.getElementById('hero-parallax-img');
         if (heroImg) {
           gsap.fromTo(
@@ -273,32 +262,46 @@ import MusicPlayer from '../components/MusicPlayer.astro';
           });
         }
 
-        // 6. SOP QC: sheets fade in, checks get drawn one by one, then the stamp lands
-        const qcSheets = gsap.utils.toArray<HTMLElement>('#qc article');
-        qcSheets.forEach((sheet) => {
-          const checks = sheet.querySelectorAll('.qc-check');
-          const stamp = sheet.querySelector('.qc-stamp');
-          const sheetTl = gsap.timeline({ paused: true });
-
-          sheetTl.from(sheet, { y: 28, opacity: 0, duration: 0.5, ease: 'power2.out' });
-          sheetTl.from(checks, { strokeDashoffset: 1, duration: 0.25, stagger: 0.18, ease: 'power1.out' }, '-=0.1');
-          if (stamp) {
-            sheetTl.from(stamp, { scale: 2.6, opacity: 0, rotate: -28, duration: 0.3, ease: 'back.out(2.4)' }, '+=0.05');
+        // 6. Service Flow section: station rail + live ticket inspector reveal with scroll-past safety
+        const flowItems = gsap.utils.toArray<HTMLElement>('.flow-rail-item');
+        const flowInspector = document.querySelector<HTMLElement>('.flow-inspector');
+        if (flowItems.length > 0 || flowInspector) {
+          const flowTl = gsap.timeline({ paused: true });
+          if (flowItems.length > 0) {
+            flowTl.from(flowItems, {
+              y: 18,
+              opacity: 0,
+              duration: 0.42,
+              stagger: 0.06,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            });
           }
-
-          // Scrolling past a sheet jumps it to its finished state so it can never end half drawn
+          if (flowInspector) {
+            flowTl.from(
+              flowInspector,
+              {
+                y: 22,
+                opacity: 0,
+                duration: 0.5,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+              },
+              flowItems.length > 0 ? '-=0.25' : 0
+            );
+          }
           ScrollTrigger.create({
-            trigger: sheet,
-            start: 'top 78%',
+            trigger: '#alur-servis',
+            start: 'top 82%',
             once: true,
-            onEnter: () => sheetTl.play(),
+            onEnter: () => flowTl.play(),
           });
           ScrollTrigger.create({
-            trigger: sheet,
+            trigger: '#alur-servis',
             start: 'bottom top',
-            onEnter: () => sheetTl.progress(1),
+            onEnter: () => flowTl.progress(1),
           });
-        });
+        }
 
         // 7. About Quantum workflow steps + parallax stack
         const stepCards = gsap.utils.toArray<HTMLElement>('.quantum-step-card');
