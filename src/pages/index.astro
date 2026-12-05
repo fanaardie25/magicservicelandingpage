@@ -7,7 +7,7 @@ import BedahPerangkat from '../components/BedahPerangkat.astro';
 import WhyUsSection from '../components/WhyUsSection.astro';
 import ServicesAndEstimator from '../components/ServicesAndEstimator.astro';
 import ServiceFlowSection from '../components/ServiceFlowSection.astro';
-import AboutQuantum from '../components/AboutQuantum.astro';
+import AboutMagic from '../components/AboutMagic.astro';
 import GalleryPreview from '../components/GalleryPreview.astro';
 import TechniciansSection from '../components/TechniciansSection.astro';
 import GoogleReviewsSection from '../components/GoogleReviewsSection.astro';
@@ -51,7 +51,7 @@ import MusicPlayer from '../components/MusicPlayer.astro';
       <WhyUsSection />
       <ServicesAndEstimator />
       <ServiceFlowSection />
-      <AboutQuantum />
+      <AboutMagic />
       <GalleryPreview />
       <TechniciansSection />
       <GoogleReviewsSection />
@@ -303,34 +303,28 @@ import MusicPlayer from '../components/MusicPlayer.astro';
           });
         }
 
-        // 7. About Quantum workflow steps + parallax stack
-        const stepCards = gsap.utils.toArray<HTMLElement>('.quantum-step-card');
-        if (stepCards.length > 0) {
-          gsap.from(stepCards, {
-            y: 24,
+        // 7. About Magic Service reveal with scroll-past completion safety
+        const aboutBlocks = gsap.utils.toArray<HTMLElement>('.about-magic-reveal');
+        if (aboutBlocks.length > 0) {
+          const aboutTl = gsap.timeline({ paused: true });
+          aboutTl.from(aboutBlocks, {
+            y: 22,
             opacity: 0,
-            duration: 0.55,
+            duration: 0.5,
             stagger: 0.1,
             ease: 'power2.out',
-            clearProps: 'all',
-            scrollTrigger: {
-              trigger: '#about-parallax-stack',
-              start: 'top 82%',
-              once: true,
-            },
+            clearProps: 'transform,opacity',
           });
-        }
-
-        if (window.matchMedia('(min-width: 1024px)').matches) {
-          gsap.to('#about-parallax-stack', {
-            y: -24,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '#tentang',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
+          ScrollTrigger.create({
+            trigger: '#tentang',
+            start: 'top 82%',
+            once: true,
+            onEnter: () => aboutTl.play(),
+          });
+          ScrollTrigger.create({
+            trigger: '#tentang',
+            start: 'bottom top',
+            onEnter: () => aboutTl.progress(1),
           });
         }
 
