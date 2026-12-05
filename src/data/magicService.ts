@@ -53,7 +53,9 @@ export interface GalleryItem {
 
 export const SITE_CONFIG = {
   brandName: 'Magic Service',
+  establishedYear: '2021',
   parentName: 'Quantum Telecommunication',
+  quantumWebsiteUrl: 'https://quantumtelecom.id',
   logoSrc: '/images/logo/magic.png',
   logoAlt: 'Logo Magic Service',
   parentTagline: 'LPK Teknisi Handphone Semarang',
@@ -245,26 +247,21 @@ export const SERVICE_FLOW_STEPS: ServiceFlowStep[] = [
   },
 ];
 
-export const QUANTUM_WORKFLOW_STEPS = [
+export const ABOUT_MAGIC_PILLARS = [
   {
-    step: '01',
-    title: 'Dicek pakai alat ukur, bukan ditebak',
-    detail: 'Teknisi mengukur arus dan jalur tegangan lebih dulu, jadi sumber kerusakan ketemu tepat sasaran dan komponen yang masih sehat tidak ikut diganti.',
+    label: 'Berdiri Sejak',
+    value: '2021',
+    note: 'Melayani pelanggan Semarang dari Banyumanik',
   },
   {
-    step: '02',
-    title: 'Standar kerja yang sama dengan ruang praktik',
-    detail: 'Meja kerja, mikroskop, dan prosedur pengerjaan mengikuti standar yang diajarkan di Quantum Telecommunication Semarang.',
+    label: 'Rating Google Maps',
+    value: '4,7 / 5',
+    note: 'Dari 603 ulasan pelanggan nyata',
   },
   {
-    step: '03',
-    title: 'Biaya dan grade part disepakati dulu',
-    detail: 'Opsi sparepart dan biayanya dijelaskan sebelum pengerjaan dimulai. Unit baru dikerjakan setelah Anda setuju.',
-  },
-  {
-    step: '04',
-    title: 'Dites sebelum dan sesudah servis',
-    detail: 'Fungsi perangkat dicatat saat masuk dan dites ulang saat selesai, supaya unit yang Anda ambil benar-benar siap dipakai.',
+    label: 'Fokus Layanan',
+    value: 'HP & Laptop',
+    note: 'Ganti modul, mesin, sampai penyelamatan data',
   },
 ];
 

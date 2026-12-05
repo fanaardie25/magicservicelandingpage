@@ -1,0 +1,142 @@
+---
+import {
+  ABOUT_MAGIC_PILLARS,
+  SITE_CONFIG,
+  buildWhatsAppUrl,
+} from '../data/magicService';
+
+const waAboutUrl = buildWhatsAppUrl(
+  'Halo Magic Service Semarang, saya mau tanya-tanya soal servis HP/Laptop di bengkel.'
+);
+---
+
+<section id="tentang" class="dark-surface relative overflow-x-clip bg-obsidian py-16 text-alabaster sm:py-24">
+  <div class="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+    {/* Left column: Magic Service brand story (Est. 2021) + grounded fact ledger */}
+    <div class="about-magic-reveal min-w-0 lg:col-span-6">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wide text-signal-yellow">
+        Tentang Magic Service · Berdiri Sejak {SITE_CONFIG.establishedYear}
+      </p>
+
+      <h2 class="mt-2.5 break-words font-display text-2xl font-extrabold leading-tight tracking-tight text-alabaster sm:text-3xl lg:text-4xl">
+        Bengkel servis HP &amp; laptop di Banyumanik yang{' '}
+        <span class="font-bold tracking-tight text-signal-yellow" style="font-family: var(--font-accent);">
+          mengutamakan ketelitian.
+        </span>
+      </h2>
+
+      <p class="mt-4 text-sm leading-relaxed text-stone-light sm:text-base">
+        Berdiri sejak <strong class="font-semibold text-alabaster">{SITE_CONFIG.establishedYear}</strong> di Srondol Wetan, Banyumanik, <strong class="font-semibold text-alabaster">Magic Service</strong> hadir untuk Anda yang ingin memperbaiki HP maupun laptop tanpa rasa khawatir. Mulai dari layar pecah dan baterai drop sampai kasus mati total di papan mesin, setiap unit dicek dulu menggunakan alat ukur dan mikroskop.
+      </p>
+
+      <p class="mt-3 text-sm leading-relaxed text-stone-light sm:text-base">
+        Bagi kami, bengkel yang baik bukan sekadar bisa menyalakan perangkat sebentar lalu rusak lagi. Kami menjaga kerapian perakitan, keamanan data pribadi pelanggan, serta keterbukaan biaya sebelum unit mulai dikerjakan.
+      </p>
+
+      {/* Grounded 3-fact workshop ledger (no invented metrics) */}
+      <dl class="mt-7 grid grid-cols-1 divide-y divide-white/12 overflow-hidden rounded-2xl border border-white/12 bg-obsidian-soft sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {ABOUT_MAGIC_PILLARS.map((fact) => (
+          <div class="p-4 sm:p-5">
+            <dt class="font-mono text-[11px] font-semibold uppercase tracking-wide text-stone-light">
+              {fact.label}
+            </dt>
+            <dd class="mt-1.5 font-display text-xl font-extrabold text-signal-yellow sm:text-2xl">
+              {fact.value}
+            </dd>
+            <p class="mt-1 text-xs leading-snug text-stone-light">
+              {fact.note}
+            </p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href={waAboutUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-signal-yellow px-6 py-3 text-sm font-bold text-obsidian transition-colors hover:bg-signal-yellow-hover active:translate-y-px"
+        >
+          Konsultasi via WhatsApp
+        </a>
+        <a
+          href="/galeri"
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-alabaster transition-colors hover:border-signal-yellow hover:text-signal-yellow"
+        >
+          Lihat Galeri Bengkel
+        </a>
+      </div>
+    </div>
+
+    {/* Right column: Workshop bench visual + Dedicated Quantum Telecommunication Origin Card */}
+    <div class="min-w-0 space-y-5 lg:col-span-6">
+      <figure class="about-magic-reveal overflow-hidden rounded-2xl border border-white/12 bg-obsidian-soft">
+        <div class="aspect-[16/10] overflow-hidden">
+          <img
+            src="/images/hero-workbench.jpg"
+            alt="Meja kerja servis Magic Service Banyumanik dengan mikroskop stereo dan alat rework"
+            width="1376"
+            height="768"
+            loading="lazy"
+            class="h-full w-full object-cover object-center"
+          />
+        </div>
+        <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-xs text-stone-light sm:px-5">
+          <span>Jl. Bina Remaja No.4, Banyumanik, Semarang</span>
+          <span class="font-mono font-semibold text-signal-yellow">EST. {SITE_CONFIG.establishedYear}</span>
+        </figcaption>
+      </figure>
+
+      {/* Dedicated Spotlight: Technicians born from Quantum Telecommunication */}
+      <aside
+        aria-labelledby="quantum-origin-heading"
+        class="about-magic-reveal rounded-2xl border border-signal-yellow/35 bg-obsidian-soft p-5 sm:p-6"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center rounded-lg bg-white px-2.5 py-1.5">
+            <img
+              src="/images/brands/quantum-logo-color.webp"
+              alt="Logo LPK Quantum Telecommunication Semarang"
+              width="120"
+              height="32"
+              loading="lazy"
+              decoding="async"
+              class="h-6 w-auto object-contain"
+            />
+          </span>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wide text-signal-yellow">
+            Akar Kompetensi Teknisi
+          </span>
+        </div>
+
+        <h3
+          id="quantum-origin-heading"
+          class="mt-4 font-display text-lg font-extrabold leading-snug text-alabaster sm:text-xl"
+        >
+          Teknisi kami lahir dari LPK Quantum Telecommunication
+        </h3>
+
+        <p class="mt-2 text-sm leading-relaxed text-stone-light">
+          Di balik meja kerja Magic Service, seluruh teknisi dibina dan ditempa di <strong class="font-semibold text-alabaster">{SITE_CONFIG.parentName}</strong>, lembaga pelatihan teknisi handphone di Semarang yang berada satu atap dengan bengkel kami. Mau tahu lebih jauh tentang kurikulum maupun program pelatihan teknisinya?
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-white/15 pt-4">
+          <span class="font-mono text-[11px] text-stone-light">
+            quantumtelecom.id
+          </span>
+          <a
+            href={SITE_CONFIG.quantumWebsiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full border border-signal-yellow bg-obsidian px-5 py-2 text-sm font-bold text-signal-yellow transition-colors hover:bg-signal-yellow hover:text-obsidian active:translate-y-px"
+          >
+            <span>Kunjungi Website Quantum Telecom</span>
+            <svg viewBox="0 0 20 20" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 14L14 6M8 6h6v6" />
+            </svg>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
