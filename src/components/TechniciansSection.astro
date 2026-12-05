@@ -1,41 +1,165 @@
 ---
-import { TECHNICIANS } from '../data/magicService';
+import { CS_PROFILE, TECHNICIANS, buildWhatsAppUrl } from '../data/magicService';
+
+const waCsUrl = buildWhatsAppUrl(CS_PROFILE.whatsappMessage);
+const totalTechs = TECHNICIANS.length;
 ---
 
 <section id="teknisi" class="border-y border-obsidian/10 bg-alabaster-card py-16 sm:py-24">
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-    <div class="min-w-0 lg:col-span-4 lg:self-center">
-      <h2 class="break-words font-display text-2xl font-extrabold leading-tight tracking-tight text-obsidian sm:text-3xl lg:text-4xl">
-        Kenalan dengan teknisi yang{' '}
-        <span class="font-bold tracking-tight [box-decoration-break:clone] bg-[linear-gradient(transparent_64%,#FACC15_64%,#FACC15_92%,transparent_92%)]" style="font-family: var(--font-accent);">
-          memegang unit Anda.
+  <div class="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+    {/* Left column: Asymmetric team story + Dedicated Dark Front-Desk CS Reception Card */}
+    <div class="min-w-0 lg:col-span-4">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wide text-ink-muted">
+        Tim Magic Service Semarang
+      </p>
+      <h2 class="mt-2 break-words font-display text-2xl font-extrabold leading-tight tracking-tight text-obsidian sm:text-3xl lg:text-[2.15rem]">
+        Kenalan dengan tim yang{' '}
+        <span
+          class="font-bold tracking-tight [box-decoration-break:clone] bg-[linear-gradient(transparent_64%,#FACC15_64%,#FACC15_92%,transparent_92%)]"
+          style="font-family: var(--font-accent);"
+        >
+          menangani unit Anda.
         </span>
       </h2>
-      <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-muted sm:text-base">
-        Tiap teknisi membawa kartu pengenal dan sertifikat pelatihan. Klik kartunya untuk melihat sertifikatnya.
+      <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+        Mulai dari meja penerimaan sampai meja mikroskop, Anda tahu persis siapa yang menyambut keluhan dan siapa teknisi bersertifikat yang memperbaiki perangkat Anda.
       </p>
-      <p class="mt-3 max-w-md text-xs leading-relaxed text-ink-muted">
-        Nama dan detail sertifikat di bawah masih contoh sampai diganti data asli masing-masing teknisi.
-      </p>
+
+      {/* Dedicated Front-Desk CS Card (dark obsidian contrast anchor, cleanly separated from technician cert badges) */}
+      <aside
+        aria-label="Profil Customer Service Magic Service"
+        class="cs-reception-card dark-surface mt-6 rounded-2xl border border-obsidian bg-obsidian p-5 text-alabaster shadow-[0_18px_38px_-16px_rgba(20,20,19,0.42)]"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wide text-signal-yellow">
+            Meja Depan &amp; WhatsApp
+          </span>
+          {/* Custom Front-Desk Reception Headset Icon */}
+          <span
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-signal-yellow"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 13v-1a7.5 7.5 0 0115 0v1" />
+              <rect x="3" y="12.5" width="3.5" height="6" rx="1.5" fill="currentColor" fill-opacity="0.18" />
+              <rect x="17.5" y="12.5" width="3.5" height="6" rx="1.5" fill="currentColor" fill-opacity="0.18" />
+              <path d="M19 18.5v1a2.5 2.5 0 01-2.5 2.5H13" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="mt-3.5 flex items-center gap-4">
+          {CS_PROFILE.photoSrc ? (
+            <img
+              src={CS_PROFILE.photoSrc}
+              alt={CS_PROFILE.photoAlt}
+              width="640"
+              height="800"
+              loading="lazy"
+              class="h-24 w-[4.75rem] shrink-0 rounded-xl border border-signal-yellow/55 bg-obsidian-soft object-cover object-top"
+            />
+          ) : (
+            <span
+              class="flex h-20 w-16 shrink-0 items-center justify-center rounded-xl bg-signal-yellow font-display text-lg font-extrabold text-obsidian"
+              aria-hidden="true"
+            >
+              {CS_PROFILE.initials}
+            </span>
+          )}
+
+          <div class="min-w-0">
+            <h3 class="font-display text-base font-extrabold leading-snug text-alabaster">
+              {CS_PROFILE.name}
+            </h3>
+            <p class="mt-0.5 text-xs font-semibold text-stone-light">
+              {CS_PROFILE.role}
+            </p>
+            <p class="mt-1 font-mono text-[10px] font-semibold text-signal-yellow/90">
+              {CS_PROFILE.photoNote}
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-3.5 text-xs leading-relaxed text-stone-light">
+          {CS_PROFILE.summary}
+        </p>
+
+        <div class="my-4 border-t border-dashed border-white/20" aria-hidden="true"></div>
+
+        <a
+          href={waCsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-signal-yellow px-4 py-2.5 text-xs font-bold text-obsidian transition-colors hover:bg-signal-yellow-hover active:translate-y-px"
+        >
+          <span>Chat CS via WhatsApp</span>
+          <svg viewBox="0 0 20 20" class="h-3.5 w-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+          </svg>
+        </a>
+      </aside>
+
     </div>
 
+    {/* Right column: Interactive 5-Core-Technician Lanyard ID Rail */}
     <div class="min-w-0 lg:col-span-8">
-      {/* Phones scroll sideways with snap; from md up the three badges sit in a row */}
-      <div class="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pt-1 pb-6 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-2">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-wide text-obsidian">
+            {totalTechs} Teknisi Inti Bersertifikat
+          </p>
+          <p id="tech-rail-status" class="mt-0.5 text-xs text-ink-muted">
+            Klik kartu ID untuk melihat sertifikat kompetensi · geser untuk lihat semua
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="tech-prev-btn"
+            type="button"
+            disabled
+            aria-label="Geser ke teknisi sebelumnya"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-obsidian/20 bg-white text-obsidian transition-colors hover:bg-obsidian hover:text-signal-yellow disabled:opacity-40"
+          >
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.5 5l-5 5 5 5" />
+            </svg>
+          </button>
+          <button
+            id="tech-next-btn"
+            type="button"
+            aria-label="Geser ke teknisi berikutnya"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-obsidian text-alabaster transition-colors hover:bg-obsidian-soft disabled:opacity-40"
+          >
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.5 5l5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Horizontal snap lanyard rail (3 cards visible + subtle 4th peek on desktop, smooth swipe on mobile) */}
+      <div
+        id="tech-rail"
+        class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-0.5 pt-1 pb-5"
+        role="region"
+        aria-label="Daftar kartu pengenal teknisi inti Magic Service"
+      >
         {TECHNICIANS.map((tech, i) => (
           <div
+            data-tech-slide={i}
             class:list={[
-              'badge-wrap flex w-[228px] shrink-0 snap-center flex-col items-center md:w-auto md:shrink md:transition-transform md:duration-300 md:hover:rotate-0',
-              i % 2 === 0 ? 'md:-rotate-[1.5deg]' : 'md:rotate-[1.5deg]',
+              'badge-wrap flex w-[236px] shrink-0 snap-start flex-col items-center sm:w-[244px] lg:w-[246px] md:transition-transform md:duration-300 md:hover:rotate-0',
+              i % 2 === 0 ? 'md:-rotate-[1.25deg]' : 'md:rotate-[1.25deg]',
             ]}
           >
             {/* Lanyard strap and clip */}
-            <span class="h-9 w-5 bg-signal-yellow ring-1 ring-obsidian/30" aria-hidden="true"></span>
+            <span class="h-8 w-5 bg-signal-yellow ring-1 ring-obsidian/30" aria-hidden="true"></span>
             <span class="relative z-10 -mt-1 -mb-2 h-4 w-8 rounded-md bg-obsidian" aria-hidden="true"></span>
 
             <button
               type="button"
-              class="tech-card-btn group relative flex w-full flex-col overflow-hidden rounded-2xl border border-obsidian/20 bg-white text-left shadow-[0_14px_30px_-14px_rgba(20,20,19,0.28)] transition-shadow hover:shadow-[0_20px_36px_-14px_rgba(20,20,19,0.38)]"
+              class="tech-card-btn group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-obsidian/20 bg-white text-left shadow-[0_14px_30px_-14px_rgba(20,20,19,0.28)] transition-shadow hover:shadow-[0_20px_36px_-14px_rgba(20,20,19,0.38)]"
               data-tech-id={tech.id}
               data-tech-name={tech.name}
               data-tech-role={tech.role}
@@ -46,8 +170,9 @@ import { TECHNICIANS } from '../data/magicService';
               data-tech-competencies={JSON.stringify(tech.competencies)}
               aria-label={`Lihat sertifikat teknisi ${tech.name}, ${tech.role}`}
             >
-              <span class="block bg-signal-yellow px-4 pt-4 pb-1.5 text-center text-[11px] font-extrabold text-obsidian">
-                Teknisi Magic Service
+              <span class="flex items-center justify-between bg-signal-yellow px-4 pt-4 pb-1.5 text-[11px] font-extrabold text-obsidian">
+                <span>Teknisi Inti</span>
+                <span class="font-mono text-[10px]">0{i + 1} / 0{totalTechs}</span>
               </span>
 
               <span class="block px-4 pt-3">
@@ -62,26 +187,61 @@ import { TECHNICIANS } from '../data/magicService';
                       class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <span class="flex h-full w-full flex-col items-center justify-center gap-2 bg-obsidian-soft text-center">
-                      <span class="flex h-16 w-16 items-center justify-center rounded-full bg-signal-yellow font-display text-xl font-extrabold text-obsidian">
+                    <span class="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-obsidian-soft px-4 text-center">
+                      <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-signal-yellow font-display text-xl font-extrabold text-obsidian">
                         {tech.initials}
                       </span>
-                      <span class="text-[11px] font-medium text-stone-light">Slot foto teknisi</span>
+                      <span class="font-mono text-[10px] font-semibold uppercase tracking-wide text-signal-yellow">
+                        Teknisi Inti 0{i + 1}
+                      </span>
+                      <span class="text-[11px] leading-snug text-stone-light">
+                        Siap diisi foto asli teknisi
+                      </span>
                     </span>
                   )}
                 </span>
+                <span class="mt-1.5 block font-mono text-[10px] font-semibold text-ink-muted">{tech.photoLabel}</span>
               </span>
 
-              <span class="block px-4 pt-1.5 pb-4">
+              <span class="flex flex-1 flex-col px-4 pt-1.5 pb-4">
                 <span class="block font-display text-lg font-extrabold leading-tight text-obsidian">{tech.name}</span>
                 <span class="mt-0.5 block text-xs font-bold leading-snug text-obsidian/80">{tech.role}</span>
-                <span class="mt-3 inline-flex rounded-full bg-obsidian px-3.5 py-1.5 text-xs font-bold text-signal-yellow transition-colors group-hover:bg-obsidian-soft">
-                  Lihat sertifikat
+
+                <span class="mt-auto pt-3">
+                  <span class="flex items-center gap-2.5" aria-hidden="true">
+                    <span class="id-barcode block h-6 flex-1 rounded-xs"></span>
+                  </span>
+                  <span class="mt-1 block font-mono text-[10px] font-semibold text-ink-muted">{tech.certNumber}</span>
+
+                  <span class="mt-3 inline-flex rounded-full bg-obsidian px-3.5 py-1.5 text-xs font-bold text-signal-yellow transition-colors group-hover:bg-obsidian-soft">
+                    Lihat sertifikat
+                  </span>
                 </span>
               </span>
             </button>
           </div>
         ))}
+      </div>
+
+      {/* Tactile 5-dot quick-jump indicator below the rail */}
+      <div class="mt-1 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-1" role="group" aria-label="Pilih kartu teknisi">
+          {TECHNICIANS.map((tech, i) => (
+            <button
+              type="button"
+              data-tech-dot={i}
+              data-active={i === 0 ? 'true' : 'false'}
+              aria-label={`Tampilkan teknisi ${i + 1}: ${tech.name}`}
+              class="group inline-flex h-11 w-8 items-center justify-center rounded-lg"
+            >
+              <span class="block h-2 w-2 rounded-full bg-obsidian/25 transition-all group-hover:bg-obsidian/55 group-data-[active=true]:w-6 group-data-[active=true]:bg-obsidian"></span>
+            </button>
+          ))}
+        </div>
+
+        <span id="tech-index-badge" class="font-mono text-xs font-bold text-ink-muted">
+          01 / 0{totalTechs}
+        </span>
       </div>
     </div>
   </div>
@@ -135,7 +295,7 @@ import { TECHNICIANS } from '../data/magicService';
           </div>
           <div class="sm:text-right">
             <p class="text-xs font-medium text-ink-muted">Nomor Registrasi</p>
-            <p id="cert-number" class="mt-0.5 text-sm font-bold text-obsidian">-</p>
+            <p id="cert-number" class="mt-0.5 font-mono text-sm font-bold text-obsidian">-</p>
             <p id="cert-year" class="text-xs text-ink-muted">-</p>
           </div>
         </div>
@@ -157,6 +317,74 @@ import { TECHNICIANS } from '../data/magicService';
 </section>
 
 <script>
+  const rail = document.getElementById('tech-rail');
+  const prevBtn = document.getElementById('tech-prev-btn') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('tech-next-btn') as HTMLButtonElement | null;
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('#tech-rail [data-tech-slide]'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('#teknisi [data-tech-dot]'));
+  const indexBadge = document.getElementById('tech-index-badge');
+
+  if (rail && slides.length > 0) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const total = slides.length;
+
+    const getStepWidth = () => {
+      if (slides.length > 1) {
+        return slides[1].offsetLeft - slides[0].offsetLeft;
+      }
+      return slides[0].offsetWidth + 20;
+    };
+
+    const syncRailControls = () => {
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const scrollLeft = rail.scrollLeft;
+
+      if (prevBtn) prevBtn.disabled = scrollLeft <= 6;
+      if (nextBtn) nextBtn.disabled = scrollLeft >= maxScroll - 6;
+
+      // Determine leading visible slide index
+      let activeIdx = 0;
+      if (scrollLeft >= maxScroll - 8 && maxScroll > 0) {
+        activeIdx = total - 1;
+      } else {
+        const stepW = Math.max(1, getStepWidth());
+        activeIdx = Math.min(total - 1, Math.max(0, Math.round(scrollLeft / stepW)));
+      }
+
+      dots.forEach((dot, i) => {
+        dot.dataset.active = i === activeIdx ? 'true' : 'false';
+      });
+      if (indexBadge) {
+        indexBadge.textContent = `0${activeIdx + 1} / 0${total}`;
+      }
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      rail.scrollBy({ left: -getStepWidth(), behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      rail.scrollBy({ left: getStepWidth(), behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.techDot);
+        const target = slides[idx];
+        if (!target) return;
+        rail.scrollTo({
+          left: target.offsetLeft - rail.offsetLeft,
+          behavior: prefersReduced ? 'auto' : 'smooth',
+        });
+      });
+    });
+
+    rail.addEventListener('scroll', syncRailControls, { passive: true });
+    window.addEventListener('resize', syncRailControls, { passive: true });
+    syncRailControls();
+  }
+
+  // Accessible Certificate Modal
   const modal = document.getElementById('certificate-modal') as HTMLDialogElement | null;
   const closeBtn = document.getElementById('cert-modal-close');
   const titleEl = document.getElementById('cert-modal-title');

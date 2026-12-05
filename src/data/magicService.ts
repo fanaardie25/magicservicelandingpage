@@ -21,6 +21,17 @@ export interface TechnicianProfile {
   competencies: string[];
 }
 
+export interface CsProfile {
+  name: string;
+  role: string;
+  initials: string;
+  photoSrc: string | null;
+  photoAlt: string;
+  photoNote: string;
+  summary: string;
+  whatsappMessage: string;
+}
+
 export interface BrandMark {
   name: string;
   logoSrc: string;
@@ -265,15 +276,28 @@ export const ABOUT_MAGIC_PILLARS = [
   },
 ];
 
+export const CS_PROFILE: CsProfile = {
+  name: 'Kharisma Dini Saputri',
+  role: 'Customer Service & Meja Depan',
+  initials: 'KD',
+  photoSrc: '/images/cs-kharisma.jpg',
+  photoAlt: 'Foto Kharisma Dini Saputri, Customer Service Magic Service Semarang berseragam biru dongker Quantum Telecommunication',
+  photoNote: 'Front Desk · Konsultasi WhatsApp',
+  summary:
+    'Menyambut perangkat di meja depan, mencatat keluhan awal, serta membantu cek estimasi biaya dan antrean lewat WhatsApp.',
+  whatsappMessage:
+    'Halo Kak Kharisma, saya mau tanya estimasi perbaikan dan antrean di Magic Service Semarang hari ini.',
+};
+
 export const TECHNICIANS: TechnicianProfile[] = [
-    {
-    id: 'tech-dimas',
+  {
+    id: 'tech-mujiono',
     name: 'Mujiono',
     role: 'Teknisi & Kepala Toko',
     specialty: 'Servis motherboard laptop, ganti keyboard/layar, upgrade SSD/RAM, dan cooling.',
-    initials: 'DN',
+    initials: 'MJ',
     photoSrc: '/images/tech-3.jpg',
-    photoAlt: 'Foto teknisi Magic Service berseragam hitam Quantum Telecommunication di depan dinding sertifikat BNSP dan Disnaker',
+    photoAlt: 'Foto Mujiono, Teknisi & Kepala Toko Magic Service di depan dinding sertifikat BNSP dan Disnaker',
     photoLabel: 'Teknisi Magic Service',
     certNumber: 'CONTOH-QT-SMG-021',
     certTitle: 'Sertifikat Kompetensi Perawatan & Perbaikan Laptop',
@@ -292,7 +316,7 @@ export const TECHNICIANS: TechnicianProfile[] = [
     specialty: 'Cek kerusakan Android/iPhone, ganti layar presisi, dan penyelamatan data.',
     initials: 'FS',
     photoSrc: '/images/tech-1.jpg',
-    photoAlt: 'Foto teknisi Magic Service berseragam biru dongker Quantum Telecommunication di depan dinding sertifikat',
+    photoAlt: 'Foto Fajar Saputra, Teknisi Magic Service berseragam biru dongker Quantum Telecommunication',
     photoLabel: 'Teknisi Magic Service',
     certNumber: 'CONTOH-QT-SMG-014',
     certTitle: 'Sertifikat Kompetensi Teknisi Handphone Tingkat Lanjut',
@@ -305,13 +329,13 @@ export const TECHNICIANS: TechnicianProfile[] = [
     ],
   },
   {
-    id: 'tech-rama',
+    id: 'tech-fana',
     name: 'Fana Ardi K',
     role: 'Teknisi Magic Service',
     specialty: 'Penanganan HP mati total, IC Power, IC Cas, dan jalur putus di bawah mikroskop.',
-    initials: 'RP',
+    initials: 'FA',
     photoSrc: '/images/tech-2.jpg',
-    photoAlt: 'Foto teknisi Magic Service berkacamata berseragam biru dongker Quantum Telecommunication di depan dinding sertifikat',
+    photoAlt: 'Foto Fana Ardi K, Teknisi Magic Service berkacamata berseragam biru dongker Quantum Telecommunication',
     photoLabel: 'Teknisi Magic Service',
     certNumber: 'CONTOH-QT-SMG-008',
     certTitle: 'Sertifikat Kompetensi Micro-Soldering & Board Repair',
@@ -321,6 +345,44 @@ export const TECHNICIANS: TechnicianProfile[] = [
       'Analisa short board menggunakan power supply presisi & thermal check',
       'Angkat dan pasang ulang IC BGA di bawah mikroskop stereo',
       'Rekonstruksi jalur putus dan penanganan mesin terkena cairan',
+    ],
+  },
+  {
+    id: 'tech-slot-4',
+    name: 'Teknisi Inti 04',
+    role: 'Teknisi Magic Service',
+    specialty: 'Penggantian layar OLED/LCD, baterai, konektor cas, dan pengecekan QC unit.',
+    initials: 'T4',
+    photoSrc: null,
+    photoAlt: 'Slot foto asli teknisi inti 04 Magic Service Semarang',
+    photoLabel: 'Slot Foto Teknisi 04',
+    certNumber: 'CONTOH-QT-SMG-029',
+    certTitle: 'Sertifikat Kompetensi Perbaikan Modul & Jalur Daya Smartphone',
+    certIssuer: 'LPK Quantum Telecommunication Semarang',
+    certYear: '2025 (Contoh Data)',
+    competencies: [
+      'Penggantian layar OLED/LCD dengan perakitan lem presisi dan tes sensor',
+      'Analisa arus pengisian, penggantian konektor cas, dan perbaikan IC Charging',
+      'Pengecekan QC fungsi sentuh, kamera, speaker, dan baterai sebelum serah terima',
+    ],
+  },
+  {
+    id: 'tech-slot-5',
+    name: 'Teknisi Inti 05',
+    role: 'Teknisi Magic Service',
+    specialty: 'Penanganan kasus sinyal hilang, baseband, audio IC, dan mesin terkena cairan.',
+    initials: 'T5',
+    photoSrc: null,
+    photoAlt: 'Slot foto asli teknisi inti 05 Magic Service Semarang',
+    photoLabel: 'Slot Foto Teknisi 05',
+    certNumber: 'CONTOH-QT-SMG-033',
+    certTitle: 'Sertifikat Kompetensi Diagnostik RF & Board Level Repair',
+    certIssuer: 'LPK Quantum Telecommunication Semarang',
+    certYear: '2025 (Contoh Data)',
+    competencies: [
+      'Pelacakan gangguan jaringan, baseband, Wi-Fi, dan komponen RF menggunakan skematik',
+      'Pembersihan korosi papan mesin terkena cairan dengan pembersih ultrasonik',
+      'Pengujian stabilitas suhu dan sinyal pasca-perbaikan sebelum unit dikembalikan',
     ],
   },
 ];

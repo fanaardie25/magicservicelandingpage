@@ -430,21 +430,44 @@ import MusicPlayer from '../components/MusicPlayer.astro';
           });
         }
 
-        // 8. Technician cards reveal
+        // 8. Team & Technician section reveal (CS reception card + 5 lanyard ID cards with scroll-past safety)
+        const csCard = document.querySelector<HTMLElement>('.cs-reception-card');
         const techCards = gsap.utils.toArray<HTMLElement>('.tech-card-btn');
-        if (techCards.length > 0) {
-          gsap.from(techCards, {
-            y: 24,
-            opacity: 0,
-            duration: 0.55,
-            stagger: 0.1,
-            ease: 'power2.out',
-            clearProps: 'all',
-            scrollTrigger: {
-              trigger: '#teknisi',
-              start: 'top 82%',
-              once: true,
-            },
+        if (csCard || techCards.length > 0) {
+          const teamTl = gsap.timeline({ paused: true });
+          if (csCard) {
+            teamTl.from(csCard, {
+              y: 22,
+              opacity: 0,
+              duration: 0.48,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            });
+          }
+          if (techCards.length > 0) {
+            teamTl.from(
+              techCards,
+              {
+                y: 22,
+                opacity: 0,
+                duration: 0.48,
+                stagger: 0.08,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+              },
+              csCard ? '-=0.25' : 0
+            );
+          }
+          ScrollTrigger.create({
+            trigger: '#teknisi',
+            start: 'top 82%',
+            once: true,
+            onEnter: () => teamTl.play(),
+          });
+          ScrollTrigger.create({
+            trigger: '#teknisi',
+            start: 'bottom top',
+            onEnter: () => teamTl.progress(1),
           });
         }
 
