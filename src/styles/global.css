@@ -73,9 +73,25 @@
 }
 
 /* Service-ticket motif: dashed tear line with notches clipped by the card edge */
-.ticket {
-  position: relative;
-  overflow: hidden;
+@layer components {
+  .ticket {
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 1024px) {
+  .flow-parallax-card {
+    position: sticky;
+    top: var(--card-sticky-top, 5.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-parallax-card {
+    position: relative;
+    top: auto;
+  }
 }
 
 .ticket-tear {

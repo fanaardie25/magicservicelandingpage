@@ -262,45 +262,128 @@ import MusicPlayer from '../components/MusicPlayer.astro';
           });
         }
 
-        // 6. Service Flow section: station rail + live ticket inspector reveal with scroll-past safety
-        const flowItems = gsap.utils.toArray<HTMLElement>('.flow-rail-item');
-        const flowInspector = document.querySelector<HTMLElement>('.flow-inspector');
-        if (flowItems.length > 0 || flowInspector) {
-          const flowTl = gsap.timeline({ paused: true });
-          if (flowItems.length > 0) {
-            flowTl.from(flowItems, {
-              y: 18,
-              opacity: 0,
-              duration: 0.42,
-              stagger: 0.06,
-              ease: 'power2.out',
-              clearProps: 'transform,opacity',
-            });
-          }
-          if (flowInspector) {
-            flowTl.from(
-              flowInspector,
+        // 6. Service Flow section: multi-plane scroll parallax, sticky deck depth & finale QC stamp
+        const flowTrack = document.getElementById('alur-servis-track');
+        const flowCards = gsap.utils.toArray<HTMLElement>('.flow-parallax-card');
+        const flowAnchors = gsap.utils.toArray<HTMLElement>('.flow-stage-anchor');
+        const flowProgressFill = document.getElementById('flow-progress-fill');
+        const flowRailFill = document.getElementById('flow-rail-fill');
+
+        if (flowTrack && flowCards.length > 0) {
+          const isFlowDesktop = window.matchMedia('(min-width: 1024px)').matches;
+
+          if (flowProgressFill) {
+            gsap.fromTo(
+              flowProgressFill,
+              { scaleX: 0.2 },
               {
-                y: 22,
-                opacity: 0,
-                duration: 0.5,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-              },
-              flowItems.length > 0 ? '-=0.25' : 0
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: flowTrack,
+                  start: 'top 55%',
+                  end: 'bottom 68%',
+                  scrub: 0.35,
+                },
+              }
             );
           }
-          ScrollTrigger.create({
-            trigger: '#alur-servis',
-            start: 'top 82%',
-            once: true,
-            onEnter: () => flowTl.play(),
+
+          if (flowRailFill) {
+            gsap.fromTo(
+              flowRailFill,
+              { scaleY: 0 },
+              {
+                scaleY: 1,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: flowTrack,
+                  start: 'top 55%',
+                  end: 'bottom 68%',
+                  scrub: 0.35,
+                },
+              }
+            );
+          }
+
+          flowCards.forEach((card, index) => {
+            const bgNum = card.querySelector<HTMLElement>('.flow-bg-num');
+            const iconBadge = card.querySelector<HTMLElement>('.flow-icon-badge');
+
+            if (bgNum) {
+              gsap.fromTo(
+                bgNum,
+                { y: 26 },
+                {
+                  y: -26,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: card,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true,
+                  },
+                }
+              );
+            }
+
+            if (iconBadge) {
+              gsap.fromTo(
+                iconBadge,
+                { y: 10 },
+                {
+                  y: -8,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: card,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true,
+                  },
+                }
+              );
+            }
+
+            // On desktop, previous card subtly scales back into depth as the next card glides over it
+            if (isFlowDesktop && index < flowCards.length - 1 && flowAnchors[index + 1]) {
+              gsap.to(card, {
+                scale: 0.955,
+                y: -8,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: flowAnchors[index + 1],
+                  start: 'top 86%',
+                  end: 'top 22%',
+                  scrub: 0.5,
+                },
+              });
+            }
           });
-          ScrollTrigger.create({
-            trigger: '#alur-servis',
-            start: 'bottom top',
-            onEnter: () => flowTl.progress(1),
-          });
+
+          const finalStamp = document.querySelector<HTMLElement>('.flow-final-stamp');
+          const finalCard = flowCards[flowCards.length - 1];
+          if (finalStamp && finalCard) {
+            const stampTl = gsap.timeline({ paused: true });
+            stampTl.from(finalStamp, {
+              scale: 2.3,
+              opacity: 0,
+              rotate: -26,
+              duration: 0.35,
+              ease: 'back.out(2.2)',
+              clearProps: 'transform,opacity',
+            });
+            ScrollTrigger.create({
+              trigger: finalCard,
+              start: 'top 72%',
+              once: true,
+              onEnter: () => stampTl.play(),
+            });
+            ScrollTrigger.create({
+              trigger: finalCard,
+              start: 'bottom top',
+              onEnter: () => stampTl.progress(1),
+            });
+          }
         }
 
         // 7. About Quantum workflow steps + parallax stack
@@ -414,6 +497,57 @@ import MusicPlayer from '../components/MusicPlayer.astro';
           });
         }
       });
+
+      // Service Flow active-stage sync & click-to-jump (always active, including prefers-reduced-motion)
+      const flowAnchorsAll = gsap.utils.toArray<HTMLElement>('.flow-stage-anchor');
+      const flowJumpBtns = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('#alur-servis [data-flow-jump]')
+      );
+      const flowLiveStage = document.getElementById('flow-live-stage');
+
+      if (flowAnchorsAll.length > 0) {
+        const totalStages = flowAnchorsAll.length;
+        const setActiveFlowStage = (activeIdx: number) => {
+          const clamped = Math.max(0, Math.min(totalStages - 1, activeIdx));
+          if (flowLiveStage) {
+            flowLiveStage.textContent = `TAHAP 0${clamped + 1} / 0${totalStages}`;
+          }
+          flowJumpBtns.forEach((btn) => {
+            const idx = Number(btn.dataset.flowJump);
+            const state = idx < clamped ? 'passed' : idx === clamped ? 'active' : 'upcoming';
+            btn.dataset.state = state;
+            if (idx === clamped) {
+              btn.setAttribute('aria-current', 'step');
+            } else {
+              btn.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        flowAnchorsAll.forEach((anchor, idx) => {
+          ScrollTrigger.create({
+            trigger: anchor,
+            start: idx === 0 ? 'top 75%' : 'top 52%',
+            onEnter: () => setActiveFlowStage(idx),
+            onLeaveBack: () => setActiveFlowStage(Math.max(0, idx - 1)),
+          });
+        });
+
+        flowJumpBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.flowJump);
+            const anchor = flowAnchorsAll[idx];
+            if (!anchor) return;
+            setActiveFlowStage(idx);
+            const targetTop = anchor.getBoundingClientRect().top + window.scrollY - 96;
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({
+              top: Math.max(0, targetTop),
+              behavior: prefersReduced ? 'auto' : 'smooth',
+            });
+          });
+        });
+      }
 
       // Lazy images and web fonts shift section heights, so pin positions are recalculated once everything loads
       window.addEventListener('load', () => ScrollTrigger.refresh());
