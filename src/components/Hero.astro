@@ -156,13 +156,51 @@ const proofPoints = [
             <div class="flex items-center justify-between gap-2.5">
               <div class="flex min-w-0 items-center gap-2.5">
                 <span
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-signal-yellow text-obsidian"
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-obsidian p-[3px] shadow-xs ring-1 ring-obsidian/15"
                   aria-hidden="true"
                 >
-                  {/* Custom Workshop Clock Icon */}
-                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.14" />
-                    <path d="M12 7.5V12l3.2 2" stroke-width="2.2" />
+                  {/* Bespoke Live Analog WIB Wall-Clock Dial (hands sync to real Asia/Jakarta time) */}
+                  <svg viewBox="0 0 48 48" class="h-full w-full" fill="none">
+                    <circle cx="24" cy="24" r="22" fill="#FAF9F6" />
+                    {/* Yellow 12 o'clock index + cardinal ticks (3, 6, 9) */}
+                    <line x1="24" y1="5.5" x2="24" y2="10.2" stroke="#EAB308" stroke-width="2.6" stroke-linecap="round" />
+                    <line x1="42.5" y1="24" x2="38.2" y2="24" stroke="#141413" stroke-width="2" stroke-linecap="round" />
+                    <line x1="24" y1="42.5" x2="24" y2="38.2" stroke="#141413" stroke-width="2" stroke-linecap="round" />
+                    <line x1="5.5" y1="24" x2="9.8" y2="24" stroke="#141413" stroke-width="2" stroke-linecap="round" />
+                    {/* Subtle minor hour dots */}
+                    <circle cx="33" cy="8.4" r="1.15" fill="#141413" fill-opacity="0.4" />
+                    <circle cx="39.6" cy="15" r="1.15" fill="#141413" fill-opacity="0.4" />
+                    <circle cx="39.6" cy="33" r="1.15" fill="#141413" fill-opacity="0.4" />
+                    <circle cx="33" cy="39.6" r="1.15" fill="#141413" fill-opacity="0.4" />
+                    <circle cx="15" cy="39.6" r="1.15" fill="#141413" fill-opacity="0.4" />
+                    <circle cx="8.4" cy="33" r="1.15" fill="#141413" fill-opacity="0.4" />
+                    <circle cx="8.4" cy="15" r="1.15" fill="#141413" fill-opacity="0.4" />
+                    <circle cx="15" cy="8.4" r="1.15" fill="#141413" fill-opacity="0.4" />
+                    {/* Live Hour & Minute hands (SSR default 09:00, synced to WIB in JS) */}
+                    <line
+                      id="hero-clock-hour"
+                      x1="24"
+                      y1="24"
+                      x2="24"
+                      y2="14.2"
+                      stroke="#141413"
+                      stroke-width="2.8"
+                      stroke-linecap="round"
+                      transform="rotate(270 24 24)"
+                    />
+                    <line
+                      id="hero-clock-minute"
+                      x1="24"
+                      y1="24"
+                      x2="24"
+                      y2="9.8"
+                      stroke="#141413"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      transform="rotate(0 24 24)"
+                    />
+                    {/* Signal-yellow center pivot pin */}
+                    <circle cx="24" cy="24" r="2.8" fill="#FACC15" stroke="#141413" stroke-width="1.4" />
                   </svg>
                 </span>
                 <div class="min-w-0">
@@ -262,8 +300,10 @@ const proofPoints = [
     });
   }
 
-  // Live WIB (Asia/Jakarta) operational status calculator
+  // Live WIB (Asia/Jakarta) operational status & analog clock hands
   const clockEl = document.getElementById('hero-wib-clock');
+  const hourHandEl = document.getElementById('hero-clock-hour');
+  const minuteHandEl = document.getElementById('hero-clock-minute');
   const badgeEl = document.getElementById('hero-hours-badge');
   const dotEl = document.getElementById('hero-hours-dot');
   const statusEl = document.getElementById('hero-hours-status');
@@ -281,13 +321,17 @@ const proofPoints = [
       hourCycle: 'h23',
     }).formatToParts(now);
 
-    const weekday = parts.find((p) => p.type === 'weekday')?.value ?? 'Mon';
     const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '9');
     const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
 
     const hh = String(hour).padStart(2, '0');
     const mm = String(minute).padStart(2, '0');
     clockEl.textContent = `${hh}.${mm} WIB`;
+
+    const hourDeg = (hour % 12) * 30 + minute * 0.5;
+    const minuteDeg = minute * 6;
+    hourHandEl?.setAttribute('transform', `rotate(${hourDeg} 24 24)`);
+    minuteHandEl?.setAttribute('transform', `rotate(${minuteDeg} 24 24)`);
 
     const minutesNow = hour * 60 + minute;
     const openMinutes = 9 * 60;
