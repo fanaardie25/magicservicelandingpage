@@ -210,6 +210,30 @@
   animation: eq-pulse 0.9s ease-in-out 0.3s infinite;
 }
 
+/* Hero vertical word drum (Ponsel <-> Laptop smooth up-down glide, paused on hover, static under reduced-motion) */
+@keyframes hero-word-drum {
+  0%, 40% {
+    transform: translateY(0%);
+  }
+  50%, 90% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.hero-word-track {
+  display: flex;
+  flex-direction: column;
+  animation: hero-word-drum 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  will-change: transform;
+}
+
+.hero-word-pill:hover .hero-word-track {
+  animation-play-state: paused;
+}
+
 /* Hero photo continuous bounce (owner override of R-19, with pause control and reduced-motion stop for R-39) */
 @keyframes hero-photo-bounce {
   0%, 100% {
@@ -250,6 +274,10 @@
   .hero-photo-bounce {
     animation: none !important;
     transform: none !important;
+  }
+  .hero-word-track {
+    animation: none !important;
+    transform: translateY(0%) !important;
   }
   .is-playing .eq-bar-1,
   .is-playing .eq-bar-2,
