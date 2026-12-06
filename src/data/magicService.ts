@@ -235,7 +235,7 @@ export const SERVICE_FLOW_STEPS: ServiceFlowStep[] = [
     summary:
       'Unit dikerjakan oleh teknisi lulusan LPK Quantum Telecommunication Semarang menggunakan mikroskop stereo, solder uap terkalibrasi, dan prosedur kerja yang menjaga kebersihan papan mesin serta privasi data.',
     checks: [
-      'Pengerjaan komponen halus atau ganti modul sesuai prosedur bengkel',
+      'Pengerjaan komponen halus atau ganti modul sesuai standar kerja store',
       'Perbaikan ringan seperti layar, baterai, atau port cas bisa ditunggu',
       'Data pribadi pelanggan tidak dibuka-buka dan tidak di-reset tanpa izin',
     ],
@@ -437,7 +437,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'pelatihan-quantum',
     categoryLabel: 'Pelatihan Quantum',
     title: 'Suasana Kelas Praktik LPK Quantum Telecommunication Semarang',
-    caption: 'Slot siap diisi foto dokumentasi kelas pelatihan teknisi handphone dan suasana bengkel Semarang Anda.',
+    caption: 'Slot siap diisi foto dokumentasi kelas pelatihan teknisi handphone dan suasana store Semarang Anda.',
     imageSrc: null,
     imageAlt: 'Slot foto dokumentasi pelatihan LPK Quantum Telecommunication Semarang',
     statusTag: 'Slot Foto Asli',
