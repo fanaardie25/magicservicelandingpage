@@ -28,18 +28,13 @@
 
     <div class="min-w-0 px-1">
       <div class="flex items-center gap-1.5">
-        <span class="truncate text-xs font-semibold text-alabaster">
-          Musik
-        </span>
         <span class="flex h-3 items-end gap-0.5" aria-hidden="true">
           <span class="eq-bar eq-bar-1 h-full w-0.5 rounded-full bg-signal-yellow"></span>
           <span class="eq-bar eq-bar-2 h-full w-0.5 rounded-full bg-signal-yellow"></span>
           <span class="eq-bar eq-bar-3 h-full w-0.5 rounded-full bg-signal-yellow"></span>
         </span>
+        <span id="music-status-label" class="sr-only" aria-live="polite">Siap diputar</span>
       </div>
-      <p id="music-status-label" class="hidden truncate text-[11px] text-stone-light sm:block" aria-live="polite">
-        Siap diputar (Lo-fi)
-      </p>
     </div>
 
     <button
@@ -60,7 +55,9 @@
     </button>
   </div>
 
-  <audio id="bg-music-audio" src="/audio/magic-lofi.wav" loop preload="none"></audio>
+  <audio id="bg-music-audio" loop preload="metadata">
+    <source src="/audio/abrakadabra.mp3" type="audio/mpeg" />
+  </audio>
 </aside>
 
 <script>
@@ -74,7 +71,11 @@
   const iconUnmuted = document.getElementById('music-icon-unmuted');
   const iconMuted = document.getElementById('music-icon-muted');
 
-  if (audioEl && shellEl && playBtn && muteBtn && statusLabel) {
+  const setStatusText = (text: string) => {
+    if (statusLabel) statusLabel.textContent = text;
+  };
+
+  if (audioEl && shellEl && playBtn && muteBtn) {
     audioEl.volume = 0.45;
 
     const setPlayingUI = (playing: boolean) => {
@@ -83,17 +84,17 @@
       shellEl.classList.toggle('is-playing', playing);
       iconPlay?.classList.toggle('hidden', playing);
       iconPause?.classList.toggle('hidden', !playing);
-      statusLabel.textContent = playing ? 'Sedang diputar' : 'Dijeda (Lo-fi)';
+      setStatusText(playing ? 'Sedang diputar' : 'Dijeda');
     };
 
     playBtn.addEventListener('click', async () => {
       if (audioEl.paused) {
-        statusLabel.textContent = 'Memuat audio...';
+        setStatusText('Memuat audio...');
         try {
           await audioEl.play();
           setPlayingUI(true);
         } catch {
-          statusLabel.textContent = 'Gagal memutar audio';
+          setStatusText('Gagal memutar audio');
           setPlayingUI(false);
         }
       } else {
@@ -114,7 +115,7 @@
     });
 
     audioEl.addEventListener('error', () => {
-      statusLabel.textContent = 'Berkas audio tidak ditemukan';
+      setStatusText('Berkas audio tidak ditemukan');
       setPlayingUI(false);
     });
   }
