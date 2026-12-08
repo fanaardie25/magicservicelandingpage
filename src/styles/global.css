@@ -263,6 +263,21 @@
   animation-play-state: paused;
 }
 
+/* TV Signage calm Ken Burns motion */
+@keyframes tv-ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+
+[data-tv-slide][data-active="true"] .tv-ken-burns {
+  animation: tv-ken-burns 9s ease-out forwards;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -278,6 +293,10 @@
   .hero-word-track {
     animation: none !important;
     transform: translateY(0%) !important;
+  }
+  .tv-ken-burns {
+    animation: none !important;
+    transform: none !important;
   }
   .is-playing .eq-bar-1,
   .is-playing .eq-bar-2,
