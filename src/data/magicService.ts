@@ -65,14 +65,14 @@ export interface GalleryItem {
 export const SITE_CONFIG = {
   brandName: 'Magic Service',
   establishedYear: '2021',
+  siteUrl: 'https://servicehpbanyumanik.com',
   logoSrc: '/images/logo/magic.webp',
   logoAlt: 'Logo Magic Service',
   storeTagline: 'Servis HP & Laptop Banyumanik',
-  // TODO: Ganti nomor WhatsApp placeholder dengan nomor resmi Magic Service (format 628...)
   whatsappNumber: '628989778899',
   whatsappDisplay: '+62 898-977-8899',
   addressDisplay: 'Jl. Bina Remaja No.4, Srondol Wetan, Kec. Banyumanik, Kota Semarang, Jawa Tengah 50263',
-  hoursDisplay: 'Senin - MInggu 09.00 - 20.00 WIB',
+  hoursDisplay: 'Senin - Minggu, 09.00 - 20.00 WIB',
   googleMapsUrl:
     'https://www.google.com/maps/place/magic+service+banyumanik/@-7.0644424,110.4165375,17z/data=!4m8!3m7!1s0x2e70895a2fd701b3:0x4e0958c89b4d28fa!8m2!3d-7.0644424!4d110.4165375!16s%2Fg%2F11m_qcl4qs',
   googleMapsEmbedUrl:
@@ -263,14 +263,14 @@ export const ABOUT_MAGIC_PILLARS = [
     note: 'Melayani pelanggan Semarang dari Banyumanik',
   },
   {
-    label: 'Rating Google Maps',
-    value: '4,7 / 5',
-    note: 'Dari 603 ulasan pelanggan nyata',
+    label: 'Jaminan Servis',
+    value: 'Bergaransi',
+    note: 'Nota garansi tertulis setelah lolos pengecekan QC akhir',
   },
   {
     label: 'Fokus Layanan',
     value: 'HP & Laptop',
-    note: 'Ganti modul, mesin, sampai penyelamatan data',
+    note: 'Penanganan masalah hardware maupun software',
   },
 ];
 

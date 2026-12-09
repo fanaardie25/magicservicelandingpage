@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import SparepartMarquee from '../components/SparepartMarquee.astro';
@@ -14,19 +15,125 @@ import GoogleReviewsSection from '../components/GoogleReviewsSection.astro';
 import LocationContact from '../components/LocationContact.astro';
 import Footer from '../components/Footer.astro';
 import MusicPlayer from '../components/MusicPlayer.astro';
+import {
+  LAPTOP_SERVICES,
+  SITE_CONFIG,
+  SMARTPHONE_SERVICES,
+} from '../data/magicService';
+
+const siteUrl = SITE_CONFIG.siteUrl;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: 'Magic Service Semarang',
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'MobilePhoneRepair',
+      additionalType: 'https://schema.org/ComputerRepair',
+      '@id': `${siteUrl}/#business`,
+      name: 'Magic Service Semarang',
+      alternateName: 'Magic Service Banyumanik',
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}${SITE_CONFIG.logoSrc}`,
+      image: [
+        `${siteUrl}/images/og-magic-service.jpg`,
+        `${siteUrl}/images/hero-workbench.webp`,
+      ],
+      description:
+        'Store servis HP dan laptop di Jl. Bina Remaja No.4, Banyumanik, Semarang sejak 2021. Menangani kerusakan hardware dan software dengan pengecekan alat ukur, biaya jelas di awal, dan garansi servis tertulis.',
+      telephone: '+62-898-977-8899',
+      foundingDate: SITE_CONFIG.establishedYear,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Jl. Bina Remaja No.4, Srondol Wetan',
+        addressLocality: 'Banyumanik, Semarang',
+        addressRegion: 'Jawa Tengah',
+        postalCode: '50263',
+        addressCountry: 'ID',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: -7.0644424,
+        longitude: 110.4165375,
+      },
+      hasMap: SITE_CONFIG.googleMapsUrl,
+      areaServed: [
+        {
+          '@type': 'AdministrativeArea',
+          name: 'Banyumanik',
+        },
+        {
+          '@type': 'City',
+          name: 'Semarang',
+        },
+      ],
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '09:00',
+          closes: '20:00',
+        },
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Layanan Servis HP & Laptop Magic Service Semarang',
+        itemListElement: [
+          {
+            '@type': 'OfferCatalog',
+            name: 'Layanan Servis Smartphone (Android & iPhone)',
+            itemListElement: SMARTPHONE_SERVICES.map((service) => ({
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: service.name,
+                description: service.scope,
+              },
+            })),
+          },
+          {
+            '@type': 'OfferCatalog',
+            name: 'Layanan Servis Laptop',
+            itemListElement: LAPTOP_SERVICES.map((service) => ({
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: service.name,
+                description: service.scope,
+              },
+            })),
+          },
+        ],
+      },
+    },
+  ],
+};
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Magic Service Semarang, store servis HP dan laptop di Banyumanik sejak 2021. Dicek alat ukur sebelum dikerjakan, biaya jelas di awal, dan bergaransi tertulis."
+    <SeoHead
+      title="Service HP & Laptop Banyumanik Semarang | Magic Service"
+      description="Servis HP & laptop di Banyumanik, Semarang sejak 2021. Tangani layar pecah, baterai, sampai mesin mati total. Cek alat ukur dulu, biaya jelas, bergaransi."
+      ogDescription="Servis HP & laptop di Jl. Bina Remaja No.4, Banyumanik sejak 2021. Dicek pakai alat ukur, biaya disepakati di awal, hasil pengerjaan bergaransi tertulis."
+      canonicalPath="/"
+      jsonLd={structuredData}
     />
-    <link rel="icon" type="image/webp" href="/images/logo/magic.webp" />
-    <title>Magic Service Semarang | Servis HP &amp; Laptop Banyumanik</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

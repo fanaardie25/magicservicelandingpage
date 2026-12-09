@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
 import { SITE_CONFIG } from '../data/magicService';
 import { TV_DISPLAY_CONFIG, TV_SLIDES } from '../data/tvSlides';
 
@@ -10,15 +11,12 @@ const totalLabel = String(totalSlides).padStart(2, '0');
 <!doctype html>
 <html lang="id">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta
-      name="description"
-      content="Layar display store Magic Service Semarang. Dokumentasi pengerjaan perangkat dan aktivitas store."
+    <SeoHead
+      title="TV Display Store | Magic Service Semarang"
+      description="Layar display store Magic Service Semarang. Dokumentasi pengerjaan perangkat dan aktivitas store."
+      noindex={true}
+      themeColor="#141413"
     />
-    <link rel="icon" type="image/webp" href="/images/logo/magic.webp" />
-    <title>TV Display Store | Magic Service Semarang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

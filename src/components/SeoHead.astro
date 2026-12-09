@@ -1,0 +1,81 @@
+---
+import { SITE_CONFIG } from '../data/magicService';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  themeColor?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = '/images/og-magic-service.jpg',
+  ogImageAlt = 'Teknisi Magic Service Banyumanik Semarang memeriksa mesin ponsel di bawah mikroskop dengan papan logo Magic Service',
+  canonicalPath,
+  noindex = false,
+  themeColor = '#FAF9F6',
+  jsonLd,
+} = Astro.props;
+
+const baseSite = Astro.site ? Astro.site.toString().replace(/\/$/, '') : SITE_CONFIG.siteUrl;
+const resolvedPath = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = new URL(resolvedPath, `${baseSite}/`).toString();
+const absoluteOgImage = new URL(ogImage, `${baseSite}/`).toString();
+const robotsContent = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsContent} />
+<meta name="theme-color" content={themeColor} />
+
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
+
+<link rel="icon" type="image/webp" href="/images/logo/magic.webp" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/images/logo/magic.webp" />
+
+{!noindex && (
+  <>
+    <meta name="geo.region" content="ID-JT" />
+    <meta name="geo.placename" content="Banyumanik, Semarang" />
+    <meta name="geo.position" content="-7.0644424;110.4165375" />
+    <meta name="ICBM" content="-7.0644424, 110.4165375" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Magic Service Semarang" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+  </>
+)}
+
+{jsonLd && (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+)}
