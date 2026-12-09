@@ -37,7 +37,7 @@ jobs:
           test -f dist/robots.txt
           test -f dist/.htaccess
 
-      - name: Deploy dist/ to cPanel via rsync over SSH
+      - name: Deploy dist/ to cPanel via tar over SSH
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -48,15 +48,15 @@ jobs:
           set -euo pipefail
 
           PORT="${SSH_PORT:-22}"
-          TARGET="${CPANEL_TARGET_DIR%/}/"
+          TARGET="${CPANEL_TARGET_DIR%/}"
 
           if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_PRIVATE_KEY" ] || [ -z "$CPANEL_TARGET_DIR" ]; then
             echo "Error: Pastikan secrets SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, dan CPANEL_TARGET_DIR sudah diisi."
             exit 1
           fi
 
-          if [ "$TARGET" = "/" ]; then
-            echo "Error: CPANEL_TARGET_DIR tidak boleh root '/'."
+          if [ -z "$TARGET" ] || [ "$TARGET" = "/" ]; then
+            echo "Error: CPANEL_TARGET_DIR tidak boleh kosong atau root '/'."
             exit 1
           fi
 
@@ -67,14 +67,13 @@ jobs:
 
           ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
 
-          rsync -avz --delete \
-            --exclude='.well-known/' \
-            --exclude='.well-known' \
-            --exclude='cgi-bin/' \
-            --exclude='cgi-bin' \
-            --exclude='.cpanel/' \
-            --exclude='error_log' \
-            -e "ssh -i ~/.ssh/cpanel_deploy_key -p $PORT -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
-            dist/ "${SSH_USER}@${SSH_HOST}:${TARGET}"
+          tar -C dist -czf - . | ssh \
+            -i ~/.ssh/cpanel_deploy_key \
+            -p "$PORT" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=accept-new \
+            "${SSH_USER}@${SSH_HOST}" \
+            "set -euo pipefail; mkdir -p '$TARGET'; find '$TARGET' -mindepth 1 -maxdepth 1 ! -name '.well-known' ! -name 'cgi-bin' ! -name '.cpanel' ! -name 'error_log' -exec rm -rf -- {} +; tar -xzf - -C '$TARGET'"
 
           rm -f ~/.ssh/cpanel_deploy_key
