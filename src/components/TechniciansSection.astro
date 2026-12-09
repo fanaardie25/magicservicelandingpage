@@ -109,7 +109,7 @@ const totalTechs = TECHNICIANS.length;
             {totalTechs} Teknisi Inti Bersertifikat
           </p>
           <p id="tech-rail-status" class="mt-0.5 text-xs text-ink-muted">
-            Klik kartu ID untuk melihat sertifikat kompetensi · geser untuk lihat semua
+            Geser atau gunakan tombol panah untuk melihat seluruh tim teknisi
           </p>
         </div>
 
@@ -157,26 +157,16 @@ const totalTechs = TECHNICIANS.length;
             <span class="h-8 w-5 bg-signal-yellow ring-1 ring-obsidian/30" aria-hidden="true"></span>
             <span class="relative z-10 -mt-1 -mb-2 h-4 w-8 rounded-md bg-obsidian" aria-hidden="true"></span>
 
-            <button
-              type="button"
-              class="tech-card-btn group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-obsidian/20 bg-white text-left shadow-[0_14px_30px_-14px_rgba(20,20,19,0.28)] transition-shadow hover:shadow-[0_20px_36px_-14px_rgba(20,20,19,0.38)]"
-              data-tech-id={tech.id}
-              data-tech-name={tech.name}
-              data-tech-role={tech.role}
-              data-tech-cert-number={tech.certNumber}
-              data-tech-cert-title={tech.certTitle}
-              data-tech-cert-issuer={tech.certIssuer}
-              data-tech-cert-year={tech.certYear}
-              data-tech-competencies={JSON.stringify(tech.competencies)}
-              aria-label={`Lihat sertifikat teknisi ${tech.name}, ${tech.role}`}
+            <article
+              class="tech-card relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-obsidian/20 bg-white text-left shadow-[0_14px_30px_-14px_rgba(20,20,19,0.28)]"
             >
-              <span class="flex items-center justify-between bg-signal-yellow px-4 pt-4 pb-1.5 text-[11px] font-extrabold text-obsidian">
+              <div class="flex items-center justify-between bg-signal-yellow px-4 pt-4 pb-1.5 text-[11px] font-extrabold text-obsidian">
                 <span>Teknisi Inti</span>
                 <span class="font-mono text-[10px]">0{i + 1} / 0{totalTechs}</span>
-              </span>
+              </div>
 
-              <span class="block px-4 pt-3">
-                <span class="relative block aspect-[4/5] overflow-hidden rounded-xl bg-obsidian">
+              <div class="px-4 pt-3">
+                <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-obsidian">
                   {tech.photoSrc ? (
                     <img
                       src={tech.photoSrc}
@@ -184,10 +174,10 @@ const totalTechs = TECHNICIANS.length;
                       width="800"
                       height="1000"
                       loading="lazy"
-                      class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      class="h-full w-full object-cover object-top"
                     />
                   ) : (
-                    <span class="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-obsidian-soft px-4 text-center">
+                    <div class="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-obsidian-soft px-4 text-center">
                       <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-signal-yellow font-display text-xl font-extrabold text-obsidian">
                         {tech.initials}
                       </span>
@@ -197,17 +187,17 @@ const totalTechs = TECHNICIANS.length;
                       <span class="text-[11px] leading-snug text-stone-light">
                         Siap diisi foto asli teknisi
                       </span>
-                    </span>
+                    </div>
                   )}
-                </span>
-                <span class="mt-1.5 block font-mono text-[10px] font-semibold text-ink-muted">{tech.photoLabel}</span>
-              </span>
+                </div>
+                <p class="mt-1.5 font-mono text-[10px] font-semibold text-ink-muted">{tech.photoLabel}</p>
+              </div>
 
-              <span class="flex flex-1 flex-col px-4 pt-1.5 pb-4">
-                <span class="block font-display text-lg font-extrabold leading-tight text-obsidian">{tech.name}</span>
-                <span class="mt-0.5 block text-xs font-bold leading-snug text-obsidian/80">{tech.role}</span>
-              </span>
-            </button>
+              <div class="flex flex-1 flex-col px-4 pt-1.5 pb-4">
+                <h3 class="font-display text-lg font-extrabold leading-tight text-obsidian">{tech.name}</h3>
+                <p class="mt-0.5 text-xs font-bold leading-snug text-obsidian/80">{tech.role}</p>
+              </div>
+            </article>
           </div>
         ))}
       </div>
@@ -234,75 +224,6 @@ const totalTechs = TECHNICIANS.length;
       </div>
     </div>
   </div>
-
-  {/* Accessible Native Dialog for Technician Certificate Preview (R-26, R-32) */}
-  <dialog
-    id="certificate-modal"
-    aria-labelledby="cert-modal-title"
-    class="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl border border-obsidian/15 bg-alabaster p-0 text-obsidian shadow-2xl backdrop:bg-obsidian/70"
-  >
-    <div class="flex items-center justify-between border-b border-obsidian/10 bg-white px-6 py-4">
-      <div>
-        <p class="text-xs font-semibold text-ink-muted">
-          Verifikasi Kompetensi Teknisi
-        </p>
-        <h3 id="cert-modal-title" class="font-display text-lg font-extrabold text-obsidian">
-          Sertifikat Kompetensi
-        </h3>
-      </div>
-      <button
-        id="cert-modal-close"
-        type="button"
-        aria-label="Tutup jendela sertifikat"
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-obsidian/20 bg-alabaster px-4 text-sm font-semibold text-obsidian transition-colors hover:bg-obsidian hover:text-signal-yellow"
-      >
-        Tutup
-      </button>
-    </div>
-
-    <div class="p-6">
-      <div class="rounded-xl border border-obsidian/12 bg-white p-5 sm:p-6">
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-obsidian/10 pb-4">
-          <div>
-            <p id="cert-issuer" class="text-xs font-semibold text-ink-muted">
-              Sertifikasi Kompetensi Teknisi
-            </p>
-            <h4 id="cert-title" class="mt-1 font-display text-xl font-extrabold text-obsidian">
-              Sertifikat Kompetensi
-            </h4>
-          </div>
-          <span class="rounded-full bg-signal-yellow px-3 py-1 text-xs font-bold text-obsidian">
-            Contoh Sertifikat
-          </span>
-        </div>
-
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
-          <div>
-            <p class="text-xs font-medium text-ink-muted">Nama Teknisi</p>
-            <p id="cert-holder-name" class="mt-0.5 font-display text-lg font-bold text-obsidian">-</p>
-            <p id="cert-holder-role" class="text-sm text-ink-muted">-</p>
-          </div>
-          <div class="sm:text-right">
-            <p class="text-xs font-medium text-ink-muted">Nomor Registrasi</p>
-            <p id="cert-number" class="mt-0.5 font-mono text-sm font-bold text-obsidian">-</p>
-            <p id="cert-year" class="text-xs text-ink-muted">-</p>
-          </div>
-        </div>
-
-        <div class="mt-5 border-t border-obsidian/10 pt-4">
-          <p class="text-xs font-bold text-obsidian">
-            Unit Kompetensi yang Diujikan:
-          </p>
-          <ul id="cert-competencies-list" class="mt-2.5 space-y-2 text-sm text-ink-muted">
-          </ul>
-        </div>
-      </div>
-
-      <p class="mt-4 text-xs leading-relaxed text-ink-muted">
-        Catatan: Ini adalah pratinjau contoh sertifikat digital (dummy). Anda dapat menggantinya dengan foto scan sertifikat resmi masing-masing teknisi Magic Service Semarang.
-      </p>
-    </div>
-  </dialog>
 </section>
 
 <script>
@@ -372,76 +293,4 @@ const totalTechs = TECHNICIANS.length;
     window.addEventListener('resize', syncRailControls, { passive: true });
     syncRailControls();
   }
-
-  // Accessible Certificate Modal
-  const modal = document.getElementById('certificate-modal') as HTMLDialogElement | null;
-  const closeBtn = document.getElementById('cert-modal-close');
-  const titleEl = document.getElementById('cert-modal-title');
-  const issuerEl = document.getElementById('cert-issuer');
-  const certTitleEl = document.getElementById('cert-title');
-  const holderNameEl = document.getElementById('cert-holder-name');
-  const holderRoleEl = document.getElementById('cert-holder-role');
-  const certNumberEl = document.getElementById('cert-number');
-  const certYearEl = document.getElementById('cert-year');
-  const compListEl = document.getElementById('cert-competencies-list');
-
-  let lastTrigger: HTMLElement | null = null;
-
-  function openCertificateModal(btn: HTMLButtonElement) {
-    if (!modal) return;
-    lastTrigger = btn;
-
-    const name = btn.dataset.techName || '';
-    const role = btn.dataset.techRole || '';
-    const certNumber = btn.dataset.techCertNumber || '';
-    const certTitle = btn.dataset.techCertTitle || '';
-    const certIssuer = btn.dataset.techCertIssuer || '';
-    const certYear = btn.dataset.techCertYear || '';
-    const competencies: string[] = JSON.parse(btn.dataset.techCompetencies || '[]');
-
-    if (titleEl) titleEl.textContent = `Sertifikat: ${name}`;
-    if (issuerEl) issuerEl.textContent = certIssuer;
-    if (certTitleEl) certTitleEl.textContent = certTitle;
-    if (holderNameEl) holderNameEl.textContent = name;
-    if (holderRoleEl) holderRoleEl.textContent = role;
-    if (certNumberEl) certNumberEl.textContent = certNumber;
-    if (certYearEl) certYearEl.textContent = `Tahun Terbit: ${certYear}`;
-
-    if (compListEl) {
-      compListEl.innerHTML = '';
-      competencies.forEach((item) => {
-        const li = document.createElement('li');
-        li.className = 'flex items-start gap-2.5';
-        const bullet = document.createElement('span');
-        bullet.className = 'mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal-yellow ring-1 ring-obsidian/40';
-        bullet.setAttribute('aria-hidden', 'true');
-        const text = document.createElement('span');
-        text.textContent = item;
-        li.appendChild(bullet);
-        li.appendChild(text);
-        compListEl.appendChild(li);
-      });
-    }
-
-    modal.showModal();
-    closeBtn?.focus();
-  }
-
-  document.querySelectorAll<HTMLButtonElement>('.tech-card-btn').forEach((btn) => {
-    btn.addEventListener('click', () => openCertificateModal(btn));
-  });
-
-  closeBtn?.addEventListener('click', () => {
-    modal?.close();
-  });
-
-  modal?.addEventListener('click', (event) => {
-    if (event.target === modal) {
-      modal.close();
-    }
-  });
-
-  modal?.addEventListener('close', () => {
-    lastTrigger?.focus();
-  });
 </script>

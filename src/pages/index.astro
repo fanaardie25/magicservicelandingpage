@@ -539,7 +539,7 @@ const structuredData = {
 
         // 8. Team & Technician section reveal (CS reception card + 5 lanyard ID cards with scroll-past safety)
         const csCard = document.querySelector<HTMLElement>('.cs-reception-card');
-        const techCards = gsap.utils.toArray<HTMLElement>('.tech-card-btn');
+        const techCards = gsap.utils.toArray<HTMLElement>('.tech-card');
         if (csCard || techCards.length > 0) {
           const teamTl = gsap.timeline({ paused: true });
           if (csCard) {
