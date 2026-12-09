@@ -332,7 +332,7 @@ export const TECHNICIANS: TechnicianProfile[] = [
     role: 'Teknisi Hp & Laptop',
     specialty: 'Servis motherboard laptop, ganti keyboard/layar, upgrade SSD/RAM, dan cooling.',
     initials: 'DS',
-    photoSrc: '/images/tech-4.jpeg',
+    photoSrc: '/images/tech-4.webp',
     photoAlt: 'Foto Djunaedi sammad, Teknisi Hp & Laptop Magic Service di depan dinding sertifikat kompetensi',
     photoLabel: 'Teknisi Magic Service',
     certNumber: 'CONTOH-MS-SMG-022',
