@@ -62,7 +62,7 @@ jobs:
 
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/cpanel_deploy_key
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/cpanel_deploy_key
           chmod 600 ~/.ssh/cpanel_deploy_key
 
           ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
@@ -74,7 +74,7 @@ jobs:
             --exclude='cgi-bin' \
             --exclude='.cpanel/' \
             --exclude='error_log' \
-            -e "ssh -i ~/.ssh/cpanel_deploy_key -p $PORT -o StrictHostKeyChecking=accept-new" \
+            -e "ssh -i ~/.ssh/cpanel_deploy_key -p $PORT -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
             dist/ "${SSH_USER}@${SSH_HOST}:${TARGET}"
 
           rm -f ~/.ssh/cpanel_deploy_key
