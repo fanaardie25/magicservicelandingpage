@@ -84,14 +84,14 @@ export function buildWhatsAppUrl(message: string): string {
 }
 
 export const SPARE_PART_BRANDS: BrandMark[] = [
-  { name: 'BT-ACC', logoSrc: '/images/brands/bt-acc.webp', width: 2560, height: 2324 },
+  { name: 'BT-ACC', logoSrc: '/images/brands/bt-acc.webp', width: 128, height: 116 },
   { name: 'Braderparts', logoSrc: '/images/brands/braderparts.webp', width: 212, height: 53 },
-  { name: 'Meeto', logoSrc: '/images/brands/meeto.webp', width: 180, height: 1000 },
+  { name: 'Meeto', logoSrc: '/images/brands/meeto.webp', width: 200, height: 112 },
   { name: 'OG', logoSrc: '/images/brands/og.svg', width: 132, height: 52 },
   { name: 'Sunshine', logoSrc: '/images/brands/sunshine.webp', width: 404, height: 104 },
   { name: 'Pozi', logoSrc: '/images/brands/pozi.svg', width: 140, height: 52 },
   { name: 'Shinestar', logoSrc: '/images/brands/shinestar.svg', width: 198, height: 52 },
-  { name: 'quantum', logoSrc: '/images/brands/quantum-logo-color.webp', width: 198, height: 52 },
+  { name: 'quantum', logoSrc: '/images/brands/quantum-logo-color.webp', width: 320, height: 89 },
 ];
 
 export interface DeviceLayer {
